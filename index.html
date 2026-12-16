@@ -139,6 +139,33 @@ footer{padding-bottom:1rem}.footer-links{display:flex;flex-wrap:wrap;gap:.45rem 
 @media(max-width:27rem){.art-tile{grid-column:span 12}.art-tile:first-child{grid-column:span 12}#cards .card strong{font-size:1.04rem}.catalog-card .catalog-title strong{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}.card:hover img{transform:none}}
 
+/* Give text-only disclosures their own layout; the catalog thumbnail grid is not shared. */
+.board-card > summary{min-block-size:3.05rem;padding:.65rem .85rem}
+.board-summary{display:inline-flex;vertical-align:middle;inline-size:calc(100% - 1.35rem);min-inline-size:0;max-inline-size:100%;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.12rem .9rem;margin-inline-start:.2rem}
+.board-summary strong{min-inline-size:min(100%,7rem);flex:1 1 10rem;color:#fbefde;font-size:1.05rem;line-height:1.4;overflow-wrap:anywhere;word-break:normal}
+.board-summary small{color:#bcc7db;flex:0 1 auto;font-size:.86rem;line-height:1.48;overflow-wrap:anywhere;word-break:normal}
+.board-stack,.board-floor-maps{grid-template-columns:minmax(0,1fr)}
+.board-row,.board-sources a,.board-figure figcaption,.catalog-info,.enemy-info,.floor-enemies strong,.wiki-search-results a,.results a{min-inline-size:0;overflow-wrap:anywhere;word-break:normal}
+.catalog-title{inline-size:calc(100% - 1.35rem);min-inline-size:0}
+.catalog-title>span:last-child,.catalog-drops li>span,.catalog-drops li>strong,.stat-grid>div,.floor-enemies a>*{min-inline-size:0}
+.catalog-drops li{align-items:start}.catalog-drops li>strong{flex:none}.catalog-drops li>span{flex:1}
+.enemy-meta,.floor-enemies a span{white-space:normal}
+.board-figure{min-inline-size:0;display:grid;grid-template-rows:1fr auto;align-items:center}
+.board-figure img{display:block;inline-size:auto;max-inline-size:100%;block-size:auto;max-block-size:min(60vh,38rem);margin-inline:auto;object-fit:contain}
+.board-figure figcaption{width:100%;border-top:1px solid var(--edge);align-self:end}
+.board-figure figcaption .catalog-source{margin:0}
+.entry-media{min-inline-size:0}.entry-media img,.catalog-mini img{object-fit:contain}
+.rarity-table{max-inline-size:100%;table-layout:fixed;overflow-wrap:anywhere}
+.rarity-table thead th:first-child{width:29%}.rarity-table thead th:last-child{width:22%}
+#cards .card-body>div,.board-index-card,.art-tile>div,.subcopy{min-inline-size:0;overflow-wrap:anywhere}
+@media(max-width:35rem){
+ .board-summary strong{flex-basis:100%}.board-summary small{font-size:.84rem}
+ .board-card > summary{padding:.63rem .72rem}
+ .board-info{padding:0 .72rem .78rem}.board-gallery{grid-template-columns:minmax(0,1fr)}
+ .catalog-drops li{gap:.4rem}.enemy summary{padding:.68rem .73rem}.enemy-content{padding:.72rem}
+ .rarity-table th,.rarity-table td{padding:.56rem .32rem;font-size:.86rem}
+}
+
 </style>
 </head>
 <body>
@@ -319,9 +346,9 @@ function wikiBoardLink(url){
 }
 function makeBoardCard(rec){
   const box=el('details','','catalog-card board-card');box.id='entry-board-'+rec.id.toLowerCase();
-  const summary=el('summary'),label=el('span','','catalog-title');
-  const text=el('span');text.append(el('strong',rec.title),el('small',rec.list+(rec.images.length?' · '+rec.images.length+(rec.images.length===1?' image':' images'):'')));
-  label.append(text);summary.append(label);
+  const summary=el('summary'),label=el('span','','board-summary');
+  label.append(el('strong',rec.title),el('small',rec.list+(rec.images.length?' · '+rec.images.length+(rec.images.length===1?' image':' images'):'')));
+  summary.append(label);
   const content=el('div','','catalog-info board-info'),sources=el('div','','board-sources');
   if(rec.routes?.length){
     for(const [title,href] of rec.routes)sources.append(boardPill('Wiki: '+title,href));
