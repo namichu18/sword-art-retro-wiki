@@ -23,5 +23,11 @@
   "countdown": {
     "label": "Until January 15 · Midnight ET",
     "endsAt": "2027-01-15T00:00:00-05:00"
+  },
+  "art": {
+    "src": "./assets/img/0/0dddaff822dbd2d4769805b0.svg",
+    "width": 420,
+    "height": 324,
+    "alt": "Sword Art Retro players in holiday gear gathered in a circle."
   }
 }

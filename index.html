@@ -644,6 +644,45 @@ footer>span{color:#ecd0ac;font-family:var(--display-face);letter-spacing:-.015em
 @media(forced-colors:active){.field-home .hero h1 span{-webkit-text-fill-color:CanvasText;background:none;filter:none}}
 @media(prefers-reduced-motion:reduce){#sections a{transition:none}}
 
+
+.field-home .announcement.has-photo{
+  grid-template-columns:minmax(0,1fr) minmax(0,auto) clamp(7.75rem,11.5vw,10.2rem);
+  grid-template-areas:"update bosses photo";
+  row-gap:.35rem;align-items:center;
+  column-gap:.9rem
+}
+.field-home .announcement.has-photo .announcement-copy{grid-area:update}
+.field-home .announcement.has-photo .announcement-links{grid-area:bosses}
+.field-home .announcement.has-photo:has(>.announcement-clock){grid-template-areas:"update bosses photo" "countdown bosses photo"}
+.field-home .announcement.has-photo>.announcement-clock{grid-area:countdown;margin:0}
+@media(max-width:68rem){
+  .field-home .announcement.has-photo:has(>.announcement-clock){grid-template-areas:"update photo" "countdown countdown" "bosses bosses"}
+}
+
+.field-home .announcement-photo{
+  grid-area:photo;display:block;box-sizing:border-box;width:100%;height:auto;
+  border:1px solid #d1e8ff8f;border-radius:.43rem;background:#102236;
+  padding:.15rem;box-shadow:0 .28rem .85rem #071321ac;align-self:center
+}
+@media(max-width:68rem){
+  .field-home .announcement.has-photo{
+    grid-template-columns:minmax(0,1fr) minmax(5rem,23%);
+    grid-template-areas:"update photo" "bosses bosses";
+    column-gap:.7rem;row-gap:.68rem
+  }
+  .field-home .announcement.has-photo .announcement-photo{max-width:9.4rem;justify-self:end}
+}
+@media(max-width:35rem){
+  .field-home .announcement.has-photo{padding:.72rem .73rem;column-gap:.62rem}
+  .field-home .announcement.has-photo h2{font-size:1.12rem;line-height:1.2}
+  .field-home .announcement.has-photo .announcement-label{font-size:.67rem}
+  .field-home .announcement.has-photo .announcement-copy>p{line-height:1.36}
+  .field-home .announcement.has-photo .announcement-photo{align-self:start;margin-top:.13rem}
+  .field-home .announcement.has-photo .announcement-links{grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem}
+  .field-home .announcement.has-photo .announcement-links a{font-size:.75rem;padding:.3rem .38rem}
+  .field-home .announcement.has-photo .announcement-links small{font-size:.72rem;line-height:1.32}
+}
+
 </style>
 <!-- WIKI FONT LICENSES
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -1307,7 +1346,7 @@ function el(tag,text,cls){const node=document.createElement(tag);if(text)node.te
 function link(label, href){const node=el('a',label);node.href=href;return node;}
 
 // The hosted wiki reads announcement.json. The bundled copy also works offline.
-let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}],"countdown":{"label":"Until January 15 · Midnight ET","endsAt":"2027-01-15T00:00:00-05:00"}};
+let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}],"countdown":{"label":"Until January 15 · Midnight ET","endsAt":"2027-01-15T00:00:00-05:00"},"art":{"src":"./assets/img/0/0dddaff822dbd2d4769805b0.svg","width":420,"height":324,"alt":"Sword Art Retro players in holiday gear gathered in a circle."}};
 
 let countdownInterval;
 function clearAnnouncementClock(){
@@ -1346,6 +1385,7 @@ function drawAnnouncement(){
   if(!spot)return;
   spot.replaceChildren();
   spot.hidden=!announcement.enabled;
+  spot.classList.toggle('has-photo',!!(announcement.enabled&&announcement.art));
   if(spot.hidden)return;
   const copy=el('div','','announcement-copy'), label=el('div',announcement.label,'announcement-label'), title=el('h2',announcement.title);
   title.id='latest-update-title';
@@ -1353,6 +1393,7 @@ function drawAnnouncement(){
   if(announcement.message)copy.append(el('p',announcement.message));
   spot.append(copy);
   appendAnnouncementClock(copy,announcement.countdown);
+  if(announcement.art){const clock=copy.querySelector('.announcement-clock');if(clock)spot.append(clock);}
   if(announcement.links.length){
     const choices=el('div','','announcement-links');
     for(const item of announcement.links){
@@ -1361,6 +1402,12 @@ function drawAnnouncement(){
       choices.append(a);
     }
     spot.append(choices);
+  }
+  if(announcement.art){
+    const {src,width,height,alt}=announcement.art;
+    const photo=el('img','','announcement-photo');
+    photo.width=width;photo.height=height;photo.alt=alt;photo.decoding='async';
+    photo.src=src;spot.append(photo);
   }
 }
 async function loadAnnouncement(){
@@ -1376,7 +1423,10 @@ async function loadAnnouncement(){
       if(!l||typeof l.href!=='string'||!/^#[a-z][a-z\d-]*(?:\/[a-z\d-]+)?$/i.test(l.href)||!trim(l.label,70))return [];
       return [{href:l.href,label:trim(l.label,70),detail:trim(l.detail,65)}];
     });
-    announcement={enabled:true,label:trim(a.label,35)||'Latest update',title:trim(a.title,110),message:trim(a.message,260),links,countdown:a.countdown?{endsAt:trim(a.countdown.endsAt,35),label:trim(a.countdown.label,80)}:null};
+    const src=trim(a.art?.src,100), width=a.art?.width, height=a.art?.height;
+    const art=/^\.\/assets\/img\/[0-9a-f]\/[0-9a-f]{24}\.svg$/.test(src)&&[width,height].every(n=>Number.isInteger(n)&&n>0&&n<=4096)
+      ?{src,width,height,alt:trim(a.art?.alt,160)}:null;
+    announcement={enabled:true,art,label:trim(a.label,35)||'Latest update',title:trim(a.title,110),message:trim(a.message,260),links,countdown:a.countdown?{endsAt:trim(a.countdown.endsAt,35),label:trim(a.countdown.label,80)}:null};
     drawAnnouncement();
   }catch{/* The offline copy remains available. */}
 }
