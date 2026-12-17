@@ -362,7 +362,326 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
 .subhero .section-art-floor-cover{object-position:50% 53%}
 .floor-card .floor-thumbnail{display:block;width:100%;height:auto;aspect-ratio:2.2;object-fit:cover;border-radius:.38rem;margin-bottom:.72rem}
 .item-limited-badge{display:inline-block;white-space:nowrap;padding:.11rem .32rem;border:1px solid #d1b3f37a;border-radius:.3rem;background:#36304b;color:#ead8ff;font:750 .65rem/1.35 system-ui,sans-serif;letter-spacing:.025em;vertical-align:.12em}
+
+@font-face{font-family:Wiki Inter;src:url(./assets/fonts/7607354f1c7c3affaa83d5ef.woff2) format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+@font-face{font-family:Wiki Literata;src:url(./assets/fonts/89dff3011718940f319fb0a4.woff2) format("woff2");font-style:normal;font-weight:750;font-display:swap}
+#main.field-home{--display:"Wiki Literata",Georgia,serif;--field-font:"Wiki Inter",system-ui,sans-serif;--parchment:#f9eddb;--ember:#f7bd7b;--quiet:#c0cada;--field-line:#c3aa803f;font-family:var(--field-font)}
+.field-home :is(h1,h2){font-optical-sizing:auto}
+.field-home .hero{min-height:clamp(29rem,40vw,36rem);border-radius:.75rem;border-color:#d9b3817d;background:#101624;box-shadow:0 1rem 4rem #0506098c;margin-top:.3rem}
+.field-home .hero-image img{object-position:57% 59%;filter:saturate(.92)}
+.field-home .hero::before{inset:.55rem;border-radius:.43rem;border-color:#ffdfa845}
+.field-home .hero::after{background:linear-gradient(90deg,#0c111d 1%,#101525fa 16%,#141a2dd9 34%,#151b2f54 57%,transparent 86%),linear-gradient(0deg,#0c111dce,transparent 30%)}
+.field-home .hero-copy{padding:clamp(2rem,5vw,4.5rem);max-width:43rem}
+.field-home .hero .eyebrow{margin:0;color:#f5c78d;font-size:.81rem;letter-spacing:.15em;font-weight:750}
+.field-home .hero .eyebrow::before,.field-home .section-kicker::before{display:none}
+.field-home .hero h1{color:var(--parchment);font:760 clamp(4.1rem,7.6vw,7.35rem)/.97 var(--display);letter-spacing:-.055em;word-spacing:.02em;margin:.6rem 0 .85rem}
+.field-home .hero h1 span{display:block;color:#ffd198}
+.field-home .hero-copy>p:not(.eyebrow){max-width:29rem;color:#e5e6ed;font-size:1rem;line-height:1.6}
+.field-home .hero-actions{margin-top:1.25rem}
+.field-home .hero-actions .action{min-height:2.85rem;font-family:inherit}
+.field-home .hero-meta{margin-top:1.3rem;color:#d5d7e0;gap:.3rem .8rem;font-size:.82rem}
+.field-home .hero-meta li{gap:.28rem}
+.field-home .hero-meta b{color:#ffdb9f}
+.field-home .atlas{margin:clamp(1.75rem,4vw,3.1rem) 0 0}
+.field-home .atlas-head{display:flex;align-items:end;justify-content:space-between;gap:.9rem 1.5rem;margin:0 0 .95rem}
+.field-home .section-title{margin:0;color:var(--parchment);font:740 clamp(2rem,4.4vw,3.2rem)/1.12 var(--display);letter-spacing:-.045em}
+.field-home .section-kicker{margin:0 0 .36rem;color:#f1c489;font:750 .77rem/1.35 var(--field-font);letter-spacing:.13em}
+.field-home .atlas-links{display:flex;gap:.45rem;flex:none}
+.field-home .atlas-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:.31rem .65rem;text-decoration:none;font-size:.86rem;font-weight:690;color:#f4d7b0;border:1px solid var(--field-line);border-radius:.38rem;background:#161c2beb}
+.field-home .atlas-link:hover,.field-home .atlas-link:focus-visible{color:#fff1da;border-color:var(--ember);background:#2a2732}
+.field-home .atlas-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.65rem}
+.field-home .atlas-grid li{min-width:0}
+.field-home .atlas-tile{--zone:#edc790;position:relative;isolation:isolate;display:grid;align-items:end;min-height:clamp(8.25rem,13vw,11rem);height:100%;border:1px solid color-mix(in srgb,var(--zone) 56%,#243046);border-radius:.55rem;overflow:hidden;background:#182234;text-decoration:none;color:#fff9ee;transition:border-color .18s,transform .18s}
+.field-home .atlas-tile[data-floor="2"]{--zone:#b2dc9d}
+.field-home .atlas-tile[data-floor="3"]{--zone:#b9d8ff}
+.field-home .atlas-tile[data-floor="4"]{--zone:#ffd096}
+.field-home .atlas-tile[data-floor="5"]{--zone:#bde9d3}
+.field-home .atlas-tile[data-floor="-1"]{--zone:#badcfd}
+.field-home .atlas-tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .3s}
+.field-home .atlas-tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#090e19 0%,#111827df 22%,#10172832 66%,transparent 100%);pointer-events:none}
+.field-home .atlas-tile:hover,.field-home .atlas-tile:focus-visible{border-color:var(--zone);transform:translateY(-2px)}
+.field-home .atlas-tile:hover>img{transform:scale(1.045)}
+.field-home .atlas-copy{display:grid;gap:.23rem;padding:.63rem .65rem .69rem;min-width:0}
+.field-home .atlas-copy small{color:var(--zone);text-transform:uppercase;letter-spacing:.08em;font-size:.77rem;font-weight:750}
+.field-home .atlas-copy strong{color:#fff9ee;font:720 clamp(1rem,1.4vw,1.29rem)/1.13 var(--display);overflow-wrap:anywhere}
+.field-home .announcement{margin:clamp(1.35rem,3vw,2.1rem) 0 0;border-radius:.57rem;border-color:#8595c06b;background:linear-gradient(115deg,#232b46,#171d30 70%);padding:.9rem 1rem;color:#edf1f9}
+.field-home .announcement :is(p,.announcement-links small){font-size:.85rem;line-height:1.45}
+.field-home .announcement-links a{min-height:2.75rem;display:flex;flex-direction:column;justify-content:center}
+.field-home .countdown-caption{font-size:.78rem}
+.field-home .index,.field-home .art-block{margin-top:clamp(2.25rem,4.8vw,4.1rem)}
+.field-home :is(.index-head,.chapter-head)>.section-intro,.field-home .chapter-head>p,.field-home .index-head>p{font-size:1rem;color:var(--quiet);line-height:1.5;max-width:32rem}
+.field-home #cards.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.65rem}
+.field-home #cards>li:not(.featured){grid-column:auto}
+.field-home #cards .card{height:100%;min-height:9.25rem;border-radius:.48rem;background:linear-gradient(145deg,#20283b,#141b2a 73%);box-shadow:none}
+.field-home #cards .card .card-body{padding:.75rem .65rem;gap:.52rem}
+.field-home #cards .card strong{font:720 clamp(1rem,1.55vw,1.35rem)/1.12 var(--display);letter-spacing:-.025em}
+.field-home #cards .card p{color:#ced6e4;font-size:.88rem;line-height:1.45}
+.field-home #cards .card-count{font-size:.75rem;letter-spacing:.04em}
+.field-home #cards .icon,.field-home .bestiary-card .icon{display:grid;place-items:center;flex:none;width:2.05rem;height:2.05rem;min-width:2.05rem;font-size:1.1rem;border-radius:.35rem}
+.field-home .bestiary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:0 0 1rem;list-style:none;padding:0}
+.field-home .bestiary-card{--edge:#b1d1ff;position:relative;isolation:isolate;display:flex;align-items:end;min-height:clamp(13rem,21vw,17rem);height:100%;color:var(--parchment);border:1px solid color-mix(in srgb,var(--edge) 56%,#1a2436);border-radius:.62rem;background:#172438;overflow:hidden;text-decoration:none;box-shadow:0 .65rem 1.8rem #080b145a;transition:border-color .2s,transform .2s}
+.field-home .bestiary-card[href="#bosses"]{--edge:#f5aa96;background:#261c2c}
+.field-home .bestiary-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 48%;z-index:-2;transition:transform .3s}
+.field-home .bestiary-card[href="#bosses"]>img{object-position:56% 42%}
+.field-home .bestiary-card::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,#0c1b2cf5 0%,#10263ab5 40%,#0d1c3235 78%),linear-gradient(0deg,#09111cd9,transparent 68%)}
+.field-home .bestiary-card[href="#bosses"]::after{background:linear-gradient(90deg,#281722f6 0%,#341c297f 55%,#22152428 85%),linear-gradient(0deg,#170f1bdc,transparent 75%)}
+.field-home .bestiary-card:hover,.field-home .bestiary-card:focus-visible{border-color:var(--edge);transform:translateY(-2px)}
+.field-home .bestiary-card:hover>img{transform:scale(1.04)}
+.field-home .bestiary-copy{padding:clamp(.9rem,2vw,1.5rem);display:grid;gap:.35rem;max-width:22rem}
+.field-home .bestiary-copy .icon{background:#172135c7;color:var(--edge);border:1px solid var(--edge);margin-bottom:.15rem}
+.field-home .bestiary-copy .icon img{width:1.35rem;height:1.35rem;object-fit:contain}
+.field-home .bestiary-card[href="#bosses"] .icon img{filter:url("#boss-icon-red")}
+.field-home .bestiary-copy strong{font:750 clamp(1.8rem,3vw,2.7rem)/1.05 var(--display);letter-spacing:-.04em}
+.field-home .bestiary-copy p{margin:0;font-size:.96rem;line-height:1.45;color:#eff2f8;text-shadow:0 1px 4px #131522}
+.field-home .bestiary-copy small{color:var(--edge);font-size:.8rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin-top:.22rem}
+.field-home .community h2{font-family:var(--display)}
+.field-home :is(.atlas-tile,.atlas-link,.bestiary-card,.card,.action):focus-visible{outline:2px solid #ffd89d;outline-offset:3px}
+.field-home #explore{scroll-margin-top:2rem}
+@media(max-width:67rem){
+ .field-home #cards.cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .field-home #cards .card{min-height:7.75rem}
+}
+@media(max-width:56rem){
+ .field-home .atlas-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .field-home .atlas-tile{min-height:9rem}
+}
+@media(max-width:44rem){
+ .field-home .hero{align-items:end;min-height:clamp(27rem,91vw,34rem)}
+ .field-home .hero::after{background:linear-gradient(0deg,#0b111dfb 3%,#111525f3 29%,#151a29a8 53%,#151b2c1c 90%)}
+ .field-home .hero-image img{object-position:58% 44%}
+ .field-home .hero-copy{padding:1.35rem}
+ .field-home .hero h1{font-size:clamp(3.55rem,12vw,5.5rem);margin:.45rem 0 .62rem}
+ .field-home .hero-meta{margin-top:1rem;padding-top:.65rem}
+ .field-home .hero-meta li:last-child{flex-basis:auto}
+}
+@media(max-width:35rem){
+ .field-home .atlas-head{align-items:start;flex-direction:column;gap:.52rem}
+ .field-home .atlas-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.54rem}
+ .field-home .atlas-tile{min-height:8rem}
+ .field-home .bestiary{grid-template-columns:1fr;gap:.62rem}
+ .field-home .bestiary-card{min-height:11.5rem}
+ .field-home .bestiary-copy{max-width:15.75rem}
+ .field-home #cards.cards{grid-template-columns:1fr;gap:.48rem}
+ .field-home #cards .card{min-height:0}
+ .field-home #cards .card .card-body{padding:.69rem .72rem;align-items:center;gap:.6rem}
+ .field-home #cards .card strong{font-size:1.17rem}
+ .field-home #cards .card p{margin:.15rem 0 0}
+ .field-home #cards .card-count{margin:.26rem 0 0}
+ .field-home .announcement-links{grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr))}
+}
+@media(max-width:23rem){
+ .field-home .hero{min-height:27.5rem}
+ .field-home .hero-copy{padding:1.15rem}
+ .field-home .hero h1{font-size:clamp(2.95rem,12vw,3.48rem)}
+ .field-home .hero-actions .action{font-size:.86rem;padding-inline:.67rem}
+ .field-home .atlas-copy strong{font-size:1.04rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .field-home .atlas-tile,.field-home .atlas-tile>img,.field-home .bestiary-card,.field-home .bestiary-card>img{transition:none}
+ .field-home :is(.atlas-tile,.bestiary-card):hover,.field-home :is(.atlas-tile,.bestiary-card):focus-visible,.field-home :is(.atlas-tile,.bestiary-card):hover>img{transform:none}
+}
+@media(max-width:44rem){
+ .field-home .hero::after{background:linear-gradient(0deg,#0b111dfb 3%,#111525f2 29%,#151a2999 57%,transparent 94%),linear-gradient(90deg,#0d132370,#1015232c 65%,transparent)}
+ .field-home .hero-actions{display:flex;flex-wrap:nowrap;gap:.43rem}
+ .field-home .hero-actions .action{white-space:nowrap;font-size:clamp(.78rem,3.35vw,.95rem);padding-inline:clamp(.53rem,2.4vw,.9rem)}
+}
+@media(max-width:23rem){
+ body:has(#main.field-home) header .bar>.discord-link{min-width:2.65rem;width:2.65rem;padding-inline:0;justify-content:center;gap:0}
+ body:has(#main.field-home) header .bar>.discord-link>span:not(.outbound){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body:has(#main.field-home) header .bar>.discord-link>.outbound{display:none}
+}
+
 </style>
+<!-- WIKI FONT LICENSES
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+END WIKI FONT LICENSES -->
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="boss-icon-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".206 .693 .071 0 0 .067 .225 .023 0 0 .078 .265 .027 0 0 0 0 0 1 0"/></filter></defs></svg>
@@ -378,11 +697,15 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
 </div>
 <noscript><p style="margin:1rem">Enable JavaScript to browse the Sword Art Retro wiki.</p></noscript>
 <template id="home-template">
-<aside class="announcement" id="latest-announcement" aria-labelledby="latest-update-title" hidden></aside>
 <section class="hero" aria-labelledby="page-title">
 
-<div class="hero-image"><img width="1920" height="1080" fetchpriority="high" alt="Two crossed swords overlook windmills and hills at sunset" src="./assets/img/b/b363b1651a2f6b82cc88871f.svg"></div><div class="hero-copy"><p class="eyebrow">The official field guide</p><h1 id="page-title" tabindex="-1">Sword Art <span>Retro</span></h1><p>Know what drops, where to find it, and what to bring to the next floor.</p><div class="hero-actions"><button class="action primary" type="button" data-open-search>Search the wiki</button><button class="action secondary" type="button" data-jump-index>Browse the wiki</button></div><ul class="hero-meta"><li><b>5</b> floor guides</li><li><b>76</b> enemy profiles</li><li><b>At a glance</b> stats, drops, and recipes</li></ul></div></section>
-<section class="index" aria-labelledby="explore"><div class="index-head"><div><p class="section-kicker">Chapter I · The index</p><h2 class="section-title" id="explore" tabindex="-1">Explore the wiki</h2></div><p>Find an enemy, check its drops, or plan your next upgrade.</p></div><ul class="cards" id="cards"></ul></section>
+<div class="hero-image"><img width="1920" height="1080" fetchpriority="high" alt="Two crossed swords overlook windmills and hills at sunset" src="./assets/img/b/b363b1651a2f6b82cc88871f.svg"></div><div class="hero-copy"><p class="eyebrow">The official field guide</p><h1 id="page-title" tabindex="-1">Sword Art <span>Retro</span></h1><p>Know what drops, where to find it, and what to bring to the next floor.</p><div class="hero-actions"><button class="action primary" type="button" data-open-search>Search the wiki</button><button class="action secondary" type="button" data-jump-index>Explore floors</button></div><ul class="hero-meta"><li><b data-floor-count></b> main floors</li><li><b data-enemy-count></b> enemy profiles</li></ul></div></section>
+<section class="atlas" id="floor-atlas" aria-labelledby="atlas-title">
+<div class="atlas-head"><div><p class="section-kicker">Aincrad atlas</p><h2 class="section-title" id="atlas-title" tabindex="-1">Choose a floor</h2></div><div class="atlas-links"><a class="atlas-link" href="#floors">All floors</a><a class="atlas-link" data-event-floors href="#floors/events">Event floors</a></div></div>
+<ul id="atlas-grid" class="atlas-grid"></ul>
+</section>
+<aside class="announcement" id="latest-announcement" aria-labelledby="latest-update-title" hidden></aside>
+<section class="index" aria-labelledby="explore"><div class="index-head"><div><p class="section-kicker">Field notes</p><h2 class="section-title" id="explore" tabindex="-1">Explore the wiki</h2></div><p>Check enemy drops, compare gear, or plan your next upgrade.</p></div><ul class="bestiary" id="bestiary"></ul><ul class="cards" id="cards"></ul></section>
 <aside class="community" aria-labelledby="community-title"><div><p class="eyebrow">The guild hall</p><h2 id="community-title">Join the Sword Art Retro community</h2><p>Find other players, talk builds, and keep up with game updates.</p></div><a class="discord-link" href="https://discord.gg/MkWypPbbHe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.73 5.0a18.1 18.1 0 0 0-4.32-1.33c-.19.35-.4.8-.55 1.17a16.4 16.4 0 0 0-5.71 0c-.15-.37-.37-.82-.56-1.17A17.9 17.9 0 0 0 4.26 5C1.52 9.09.77 13.08 1.15 17a17.8 17.8 0 0 0 5.3 2.68c.43-.58.8-1.19 1.14-1.84a11.7 11.7 0 0 1-1.8-.86l.44-.34a12.75 12.75 0 0 0 11.54 0l.44.34c-.57.34-1.18.64-1.81.86.34.65.71 1.26 1.14 1.84A17.8 17.8 0 0 0 22.85 17c.45-4.55-.76-8.5-3.12-12zM8.41 14.48c-1.04 0-1.89-.96-1.89-2.13 0-1.18.83-2.14 1.89-2.14s1.9.97 1.89 2.14c0 1.17-.83 2.13-1.89 2.13zm7.18 0c-1.04 0-1.88-.96-1.88-2.13 0-1.18.82-2.14 1.88-2.14 1.07 0 1.9.97 1.89 2.14 0 1.17-.82 2.13-1.89 2.13z"/></svg><span>Join the Discord</span><span aria-hidden="true" class="outbound">↗</span></a></aside>
 </template>
 <script>
@@ -860,21 +1183,11 @@ function render(focus=false){
   const current=page?.id??'home';
   for(const a of nav.querySelectorAll('a')){if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   document.title=page?page.name+' | Sword Art Retro Wiki':'Sword Art Retro Wiki';
+  main.classList.toggle('field-home',!page);
   if(!page){
     main.replaceChildren(document.querySelector('#home-template').content.cloneNode(true),footer());
     drawAnnouncement();
-    const cards=document.querySelector('#cards');
-    for(const s of sections){
-      const li=el('li'),a=link('','#'+s.id),icon=el('span',sectionIconImages[s.id]?'':s.icon,'icon');
-      if(sectionIconImages[s.id]){const glyph=el('img','','section-icon-image');glyph.src=sectionIconImages[s.id];glyph.alt='';glyph.width=24;glyph.height=24;glyph.decoding='async';icon.append(glyph);}
-      a.className='card';icon.setAttribute('aria-hidden','true');
-      const art=sectionArt[s.id];if(art)li.classList.add('featured');
-      if(art){const media=el('div','','card-media '+s.id),img=el('img');img.loading='lazy';img.src=art.src;img.alt='';media.append(img);a.append(media);}
-      const copy=el('div'),cardBody=el('div','','card-body');
-      copy.append(el('strong',s.name),el('p',s.description));
-      const count=s.id==='floors'?listedFloorNumbers.length:s.id==='bosses'||s.id==='mobs'?[...entries,...eventEntries].filter(e=>e.section===s.id).length:catalogItems.filter(e=>e.section===s.id).length;
-      copy.append(el('small',count+' '+(s.id==='floors'?'floors':s.id==='bosses'?'bosses':s.id==='mobs'?'enemies':'entries'),'card-count'));cardBody.append(icon,copy);a.append(cardBody);li.append(a);cards.append(li);
-    }
+    fillFieldHome(main);
     addHomeExtras(main);
   }else{
     const bread=el('p','','bread'),hero=el('section','','subhero subhero-'+page.id),copy=el('div','','subcopy'),h=el('h1',page.name),body=el('section','','entry-zone'), heading=el('h2','Entries','section-title');
@@ -1062,15 +1375,55 @@ const floorCover4 = {"src":"./assets/img/6/6b2cfcb6bc5a71546bc7d98d.svg","width"
 const floorCover5 = {"src":"./assets/img/e/e9a2d83a5d3f6d07f68c9b98.svg","width":1139,"height":566,"alt":"Village and tower on Floor 5, Nefertem"};
 const floorCovers={[-1]:winterFloorCover,1:floorOneCover,2:floorCover2,3:floorCover3,4:floorCover4,5:floorCover5};
 const floorNames={[-1]:'Winter Boss Floor',1:'Cronus Plains',2:'Enki',3:'Marzanna',4:'Sandraudiga',5:'Nefertem'};
+function fieldIcon(s){
+  const icon=el('span',sectionIconImages[s.id]?'':s.icon,'icon');
+  icon.setAttribute('aria-hidden','true');
+  if(sectionIconImages[s.id]){
+    const glyph=el('img','','section-icon-image');glyph.src=sectionIconImages[s.id];glyph.alt='';glyph.width=24;glyph.height=24;glyph.decoding='async';icon.append(glyph);
+  }
+  return icon;
+}
+function atlasCard(n){
+  const a=link('',floorShortcut(n));a.className='atlas-tile';a.dataset.floor=String(n);
+  const cover=floorCovers[n];
+  if(cover){
+    const img=el('img');img.alt='';img.loading='lazy';img.decoding='async';img.width=cover.width;img.height=cover.height;img.src=cover.src;a.append(img);
+  }
+  const copy=el('div','','atlas-copy');
+  copy.append(el('small',floorTitle(n)),el('strong',floorNames[n]??(eventFloorNumbers.includes(n)?'Event floor':'Floor guide')));
+  a.append(copy);
+  const li=el('li');li.append(a);return li;
+}
+function fillFieldHome(main){
+  const bestiary=main.querySelector('#bestiary'),cards=main.querySelector('#cards');
+  const enemies=[...entries,...eventEntries];
+  main.querySelector('[data-floor-count]').textContent=floorNumbers.length;
+  main.querySelector('[data-enemy-count]').textContent=enemies.length;
+  main.querySelector('#atlas-grid').append(...[...floorNumbers,...eventFloorNumbers].map(atlasCard));
+  main.querySelector('[data-event-floors]').hidden=eventFloorNumbers.length===0;
+  for(const s of sections){
+    if(s.id==='floors')continue;
+    const li=el('li'),a=link('','#'+s.id),icon=fieldIcon(s);
+    if(s.id==='mobs'||s.id==='bosses'){
+      a.className='bestiary-card';
+      const art=sectionArt[s.id];
+      if(art){const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=art.src;a.append(img);}
+      const copy=el('div','','bestiary-copy');
+      copy.append(icon,el('strong',s.name),el('p',s.description),el('small',enemies.filter(e=>e.section===s.id).length+' '+(s.id==='mobs'?'enemies':'bosses')));
+      a.append(copy);li.append(a);bestiary.append(li);
+    }else{
+      a.className='card';
+      const copy=el('div'),body=el('div','','card-body');
+      copy.append(el('strong',s.name),el('p',s.description),el('small',catalogItems.filter(e=>e.section===s.id).length+' entries','card-count'));
+      body.append(icon,copy);a.append(body);li.append(a);cards.append(li);
+    }
+  }
+}
+
 function addHomeExtras(main){
-  const quick=el('nav','','quick-floors');quick.setAttribute('aria-label','Jump to a floor');
-  quick.append(el('strong','Jump to a floor'));
-  for(const n of floorNumbers){const a=link('',floorShortcut(n));a.append(el('small',floorTitle(n)),el('span',floorNames[n]));quick.append(a);}
-  if(eventFloorNumbers.length){const a=link('',eventFloorsPath);a.append(el('small','Seasonal'),el('span','Event Floors'));quick.append(a);}
-  main.querySelector('.hero').after(quick);
   const highlights=el('section','','art-block');highlights.setAttribute('aria-labelledby','highlights-title');
   const header=el('div','','chapter-head'), intro=el('div'), h=el('h2','Beyond the index','section-title');
-  h.id='highlights-title';intro.append(el('p','Chapter II · Further reading','section-kicker'),h);header.append(intro,el('p','Seasonal encounters, maps, and gear guides.'));highlights.append(header);
+  h.id='highlights-title';intro.append(el('p','Further reading','section-kicker'),h);header.append(intro,el('p','Seasonal encounters, maps, and gear guides.'));highlights.append(header);
   const cards=el('div','','art-grid');
   for(const art of artShowcase){
     const tile=link('',art.href);tile.className='art-tile';const image=el('img');image.loading='lazy';image.src=art.src;image.alt='';image.decoding='async';
@@ -1094,7 +1447,7 @@ results.addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preve
 document.addEventListener('click',e=>{if(!e.target.closest('#wiki-search'))results.hidden=true;});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!results.hidden){results.hidden=true;q.focus();results.hidden=true;}if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.target.closest('input,textarea,[contenteditable],select')){e.preventDefault();q.focus();}});
 document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();main.focus();main.scrollIntoView({block:'start'});});
-main.addEventListener('click',e=>{if(e.target.closest('[data-open-search]')){q.focus();return;}if(e.target.closest('[data-jump-index]')){const target=document.querySelector('#explore');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
+main.addEventListener('click',e=>{if(e.target.closest('[data-open-search]')){q.focus();return;}if(e.target.closest('[data-jump-index]')){const target=document.querySelector('#atlas-title');target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}});
 window.addEventListener('hashchange',()=>render(true));
 loadAnnouncement();
 render();
