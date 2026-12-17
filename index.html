@@ -1113,8 +1113,8 @@ function showFloorList(body,cur,eventOnly=false){
   const seasonal=eventEntries.filter(e=>e.section==='bosses'&&(e.floor??Number(/^f(\d+)-/.exec(e.oldId??'')?.[1]))===cur);
   floorBossDrops(body,'floor-mini-drops','Mini-Boss Drops',bosses.filter(e=>e.mini));
   floorBossDrops(body,'floor-main-drops','Main Boss Drops',bosses.filter(e=>!e.mini));
-  floorBossDrops(body,'floor-event-drops','Event Boss Drops',seasonal);
   floorCampDrops(body,cur);
+  floorBossDrops(body,'floor-event-drops','Event Boss Drops',seasonal);
 }
 function showEventBosses(body){
   const group=el('div','','enemy-group');
