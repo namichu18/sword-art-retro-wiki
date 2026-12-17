@@ -452,7 +452,7 @@ function showCatalog(body,kind,filter){
   setHeading(body,label);
   if(kind==='cosmetics'){if(filter==='shop-skins')filter='game-passes';if(filter==='limited-time-skins')filter='limited';}
   const data=catalogItems.filter(e=>e.section===kind);
-  const sections=kind==='cosmetics'?['Limited','Game Passes','Events'].filter(group=>data.some(e=>e.group===group)):[...new Set(data.map(e=>e.group))];
+  const sections=kind==='cosmetics'?['Game Passes','Events','Limited'].filter(group=>data.some(e=>e.group===group)):[...new Set(data.map(e=>e.group))];
   const filters=el('nav','','floor-filter catalog-filters');filters.setAttribute('aria-label','Filter '+label.toLowerCase());
   const all=link('All','#'+kind);if(!filter)all.setAttribute('aria-current','page');filters.append(all);
   for(const group of sections){
