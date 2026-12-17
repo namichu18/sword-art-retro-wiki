@@ -499,6 +499,11 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
 .floor-boss-loot h4 a{display:inline-block;padding:.19rem 0;color:var(--gold)}
 .floor-boss-loot .drop-list li{grid-template-columns:minmax(3.6rem,auto) minmax(0,1fr);gap:.25rem .55rem}
 .floor-boss-loot .drop-list a{text-underline-offset:.18em}
+
+.floor-boss-loot .drop-list li{grid-template-columns:4.3rem minmax(0,1fr)}
+.floor-camp-loot .drop-list li:first-child{border-top:0}
+.floor-camp-item{display:flex;align-items:baseline;justify-content:space-between;gap:.12rem .85rem;flex-wrap:wrap;min-inline-size:0}
+.floor-chest-source{color:var(--body);font-size:.88rem}
 </style>
 <!-- WIKI FONT LICENSES
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -1057,13 +1062,14 @@ function floorBossDrops(body,id,title,bosses){
 function floorCampDrops(body,floor){
   const items=catalogItems.filter(e=>/camp chest/i.test(e.obtainedAt??'')&&(e.obtainedFloor??(e.group==='Floor '+floor?floor:null))===floor);
   if(!items.length)return;
-  const section=floorDropSection('floor-camp-drops','Camp Chest Drops'),list=el('ul','','floor-enemies');
+  const section=floorDropSection('floor-camp-drops','Camp Chest Drops'),panel=el('div','','floor-boss-loot floor-camp-loot'),list=el('ul','','drop-list');
   for(const e of items){
-    const row=el('li'),a=link('',catalogPath(e));
-    a.append(el('strong',e.title),el('span',e.obtainedAt+' · '+(e.obtainedChance??'Rate not documented')));
-    row.append(a);list.append(row);
+    const row=el('li'),rate=el('strong',e.obtainedChance??'Unknown','drop-rate'),details=el('div','','floor-camp-item');
+    if(!e.obtainedChance)rate.title='Rate not documented';
+    details.append(link(e.title,catalogPath(e)),el('span',e.obtainedAt,'floor-chest-source'));
+    row.append(rate,details);list.append(row);
   }
-  section.append(list);body.append(section);
+  panel.append(list);section.append(panel);body.append(section);
 }
 function showFloorList(body,cur,eventOnly=false){
   setHeading(body,cur?'Enemies on '+floorTitle(cur):eventOnly?'Event Floors':'Choose a floor');
