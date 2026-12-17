@@ -704,16 +704,19 @@ footer>span{color:#ecd0ac;font-family:var(--display-face);letter-spacing:-.015em
  .bestiary-catalog-grid .enemy-catalog-card[open] .enemy-portrait{width:min(100%,12rem)}
 }
 
-body>header .brand{min-width:0;max-width:100%;gap:.58rem}
+body>header .brand{min-width:0;max-width:100%;gap:.62rem;align-items:center}
 body>header .brand .sigil{flex:none}
-body>header .brand-lockup{display:flex;align-items:center;min-width:0}
-body>header .brand .sigil{border-color:#b88adc;background:#231831;box-shadow:0 0 0 2px #201b32,0 0 0 3px #a275c46b}
-body>header .brand .brand-wordmark{transform:translateY(1px)}
-body>header .brand-wordmark{display:block;width:clamp(7.2rem,14vw,10.25rem);height:auto;max-width:100%;object-fit:contain}
-body>header .brand .brand-lockup small{margin:0;text-align:center;line-height:1.15}
+body>header .brand-lockup{display:flex;align-items:center;min-width:0;gap:.64rem}
+body>header .brand .sigil{width:3.05rem;height:3.05rem;padding:0;border:0;border-radius:.47rem;background:none;box-shadow:none}
+body>header .brand .brand-wordmark{transform:translateY(2px);min-width:0;flex:0 1 auto}
+body>header .brand-wordmark{display:block;width:clamp(8.4rem,16vw,12rem);height:auto;max-width:100%;object-fit:contain}
+body>header .brand .brand-wiki{display:block;flex:none;border-left:1px solid #bc99df5e;padding:.11rem 0 .11rem .62rem;color:#ede2fa;font:700 .9rem/1.25 var(--reading-face);letter-spacing:.025em}
 @media(max-width:48rem){
  body>header .brand{gap:.4rem}
- body>header .brand-wordmark{width:clamp(7.25rem,33vw,8.5rem)}
+ body>header .brand-wordmark{width:clamp(6.85rem,32vw,8.4rem)}
+ body>header .brand .sigil{width:2.46rem;height:2.46rem}
+ body>header .brand-lockup{gap:.42rem}
+ body>header .brand .brand-wiki{padding-left:.42rem;font-size:.75rem}
 }
 </style>
 <!-- WIKI FONT LICENSES
@@ -911,7 +914,7 @@ END WIKI FONT LICENSES -->
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs><filter id="boss-icon-red" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".206 .693 .071 0 0 .067 .225 .023 0 0 .078 .265 .027 0 0 0 0 0 1 0"/></filter></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="bar">
-<a class="brand" href="#home" aria-label="Sword Art Retro Official Wiki home"><span class="sigil" aria-hidden="true"><img src="./assets/img/7/7e49e3d4db96f7816790bb95.svg" width="150" height="150" alt=""></span><span class="brand-lockup"><img class="brand-wordmark" width="368" height="110" alt="" decoding="async" src="./assets/img/d/dae6d12e2c76157ce1d6f4cb.svg"></span></a>
+<a class="brand" href="#home" aria-label="Sword Art Retro Official Wiki home"><span class="sigil" aria-hidden="true"><img src="./assets/img/7/7e49e3d4db96f7816790bb95.svg" width="150" height="150" alt=""></span><span class="brand-lockup"><img class="brand-wordmark" width="368" height="110" alt="" decoding="async" src="./assets/img/d/dae6d12e2c76157ce1d6f4cb.svg"><span class="brand-wiki" aria-hidden="true">Wiki</span></span></a>
 <form class="search" id="wiki-search" role="search" autocomplete="off">
 <label for="q"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="5.75"/><path d="m15 15 4.75 4.75"/></svg><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Search the wiki</span></label><input id="q" name="q" type="search" placeholder="Search enemies, gear, or drops…" maxlength="160" aria-controls="results"><kbd aria-hidden="true">/</kbd>
 <div class="results" id="results" aria-live="polite" hidden></div>
