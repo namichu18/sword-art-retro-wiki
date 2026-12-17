@@ -333,6 +333,8 @@ function makeCatalogItem(e){
 const floorNumbers=[...new Set(entries.map(e=>e.floor))].sort((a,b)=>a-b);
 const floorTitle=n=>'Floor '+n;
 const listedFloorNumbers=[...new Set([...floorNumbers,...eventEntries.filter(e=>e.floor!=null).map(e=>e.floor)])].sort((a,b)=>a-b);
+const eventFloorNumbers=listedFloorNumbers.filter(n=>!floorNumbers.includes(n));
+const eventFloorsPath='#floors/events';
 const floorRoster=n=>[...entries,...eventEntries].filter(e=>e.floor===n);
 const entryPath=e=>'#'+(e.event&&e.section!=='bosses'?'events':e.section)+'/'+e.id;
 const enemyType=e=>e.mini?'Mini-boss':e.section==='bosses'?(e.event?'Event boss':'Main boss'):'Mob';
@@ -469,13 +471,28 @@ function makeEnemy(e){
 }
 function floorShortcut(n){return '#floors/floor-'+n;}
 function noun(num,singular){return num+' '+singular+(num===1?'':'s');}
-function showFloorList(body,cur){
-  setHeading(body,cur?'Enemies on '+floorTitle(cur):'Choose a floor');
+function showFloorList(body,cur,eventOnly=false){
+  setHeading(body,cur?'Enemies on '+floorTitle(cur):eventOnly?'Event Floors':'Choose a floor');
   if(!cur){
-    const cards=el('ul','','cards floor-cards');
-    for(const n of listedFloorNumbers){const local=floorRoster(n),mobs=local.filter(e=>e.section==='mobs').length,mini=local.filter(e=>e.mini).length,main=local.filter(e=>e.section==='bosses'&&!e.mini).length;
-      const li=el('li'),a=link('',floorShortcut(n));a.className='card floor-card';a.append(el('strong',floorTitle(n)),el('p',n===-1?'Winter boss floor · '+noun(main,'event boss')+' · '+noun(mobs,'event mob'):noun(mobs,'mob')+' · '+main+' main '+(main===1?'boss':'bosses')+' · '+mini+' mini-'+(mini===1?'boss':'bosses')));li.append(a);cards.append(li);}
-    body.append(cards);return;
+    const filters=el('nav','','floor-filter');filters.setAttribute('aria-label','Floor categories');
+    const all=link('All Floors','#floors'),events=link('Event Floors',eventFloorsPath);
+    (eventOnly?events:all).setAttribute('aria-current','page');
+    filters.append(all,events);body.append(filters);
+    for(const [title,numbers] of (eventOnly?[['Event Floors',eventFloorNumbers]]:[['Main Floors',floorNumbers],['Event Floors',eventFloorNumbers]])){
+      if(!numbers.length)continue;
+      const section=el('section'),heading=el('h3',title,'group-heading'),cards=el('ul','','cards floor-cards');
+      heading.id=title==='Event Floors'?'event-floors-list':'main-floors-list';
+      section.setAttribute('aria-labelledby',eventOnly?'entry-list':heading.id);
+      if(!eventOnly)section.append(heading);
+      for(const n of numbers){
+        const local=floorRoster(n),mobs=local.filter(e=>e.section==='mobs').length,mini=local.filter(e=>e.mini).length,main=local.filter(e=>e.section==='bosses'&&!e.mini).length;
+        const li=el('li'),a=link('',floorShortcut(n));a.className='card floor-card';
+        a.append(el('strong',floorTitle(n)),el('p',eventFloorNumbers.includes(n)?floorNames[n]+' · '+noun(main,'event boss')+' · '+noun(mobs,'event mob'):noun(mobs,'mob')+' · '+main+' main '+(main===1?'boss':'bosses')+' · '+mini+' mini-'+(mini===1?'boss':'bosses')));
+        li.append(a);cards.append(li);
+      }
+      section.append(cards);body.append(section);
+    }
+    return;
   }
   if(cur!==-1)appendFloorMaps(body,cur);
   const groups=cur===-1?[['Event boss',row=>row.section==='bosses'],['Event mobs',row=>row.section==='mobs']]:[['Mobs',row=>row.section==='mobs'],['Main bosses',row=>row.section==='bosses'&&!row.mini],['Mini-bosses',row=>row.mini]];
@@ -565,11 +582,24 @@ function render(focus=false){
     bread.append(link('Home','#home'),document.createTextNode(' / '+page.name));
     const floorMatch=/^floor-(-?\d+)$/.exec(entryId??'');
     const floorFilter=floorMatch&&(page.id==='floors'?listedFloorNumbers:floorNumbers).includes(Number(floorMatch[1]))?Number(floorMatch[1]):null;
-    if(floorFilter&&page.id==='floors'){h.textContent=floorTitle(floorFilter)+' · '+floorNames[floorFilter];bread.replaceChildren(link('Home','#home'),document.createTextNode(' / '),link('Floors','#floors'),document.createTextNode(' / '+floorTitle(floorFilter)));document.title=floorTitle(floorFilter)+' | Sword Art Retro Wiki';}
+    const eventFloorsOnly=page.id==='floors'&&entryId==='events';
+    if(page.id==='floors'&&(floorFilter||eventFloorsOnly)){
+      const trail=[link('Home','#home'),document.createTextNode(' / '),link('Floors','#floors')];
+      if(floorFilter){
+        if(eventFloorNumbers.includes(floorFilter))trail.push(document.createTextNode(' / '),link('Event Floors',eventFloorsPath));
+        trail.push(document.createTextNode(' / '+floorTitle(floorFilter)));
+        h.textContent=floorTitle(floorFilter)+' · '+floorNames[floorFilter];
+        document.title=floorTitle(floorFilter)+' | Sword Art Retro Wiki';
+      }else{
+        trail.push(document.createTextNode(' / Event Floors'));
+        h.textContent='Event Floors';document.title='Event Floors | Sword Art Retro Wiki';
+      }
+      bread.replaceChildren(...trail);
+    }
     h.id='page-title';h.tabIndex=-1;hero.setAttribute('aria-labelledby',h.id);copy.append(el('p','Wiki section','eyebrow'),h,el('p',page.id==='floors'&&floorFilter===-1?'A winter boss floor featuring Frosty, The Immortal and Frost Reindeer.':page.description));hero.append(copy);
     heading.id='entry-list';body.setAttribute('aria-labelledby',heading.id);body.append(heading);
     if(page.id==='search')showSearchPage(body);
-    else if(page.id==='floors')showFloorList(body,floorFilter);
+    else if(page.id==='floors')showFloorList(body,floorFilter,eventFloorsOnly);
     else if(page.id==='mobs'||page.id==='bosses')showBestiary(body,page.id,floorFilter,page.id==='bosses'&&entryId==='events');
     else if(['weapons','armor','cosmetics','materials','food'].includes(page.id)){
       const group=entryId?.startsWith('group-')?entryId.slice(6):'';
@@ -644,7 +674,8 @@ let searchDirectory;
 function allDirectory(){
   if(searchDirectory)return searchDirectory;
   const content=[...sections,eventPage,referencePage].map(s=>({label:s.name,href:'#'+s.id,text:s.description,category:s.id,meta:'Wiki section'}))
-    .concat(listedFloorNumbers.map(n=>({label:floorTitle(n)+(floorNames[n]?' · '+floorNames[n]:''),href:floorShortcut(n),text:n===-1?'Winter boss floor Frosty the Immortal Frost Reindeer':'Floor guide map',category:'floors',meta:'Floor guide'})),
+    .concat(listedFloorNumbers.map(n=>({label:floorTitle(n)+(floorNames[n]?' · '+floorNames[n]:''),href:floorShortcut(n),text:n===-1?'Winter boss floor Frosty the Immortal Frost Reindeer':'Floor guide map',category:'floors',meta:eventFloorNumbers.includes(n)?'Event Floors':'Floor guide'})),
+    [{label:'Event Floors',href:eventFloorsPath,text:'Seasonal winter boss floors',category:'floors',meta:'Floor category'}],
     [...entries,...eventEntries].map(e=>({label:e.title,href:entryPath(e),text:[enemyContext(e),enemyType(e),'Level '+e.level,...e.drops.map(d=>d[1])].join(' '),category:e.event&&e.section!=='bosses'?'events':e.section,meta:enemyContext(e)+' · '+enemyType(e)})),
     rarities.map(([label,source,rate])=>({label,href:'#weapons/rarity-'+label.toLowerCase(),text:source+' '+(rate??'')+' rarity',category:'weapons',meta:'Rarity guide'})),
     catalogItems.map(e=>({label:e.title,href:catalogPath(e),text:[e.group,e.kind,e.rarity??'',...(e.drops??[]).map(d=>d[0]),...(e.recipe??[]).map(v=>v[1])].join(' '),category:e.section,meta:(resultsLabels[e.section]??'Gear')+' · '+e.group})));
@@ -727,7 +758,8 @@ const floorNames={[-1]:'Winter Boss Floor',1:'Cronus Plains',2:'Enki',3:'Marzann
 function addHomeExtras(main){
   const quick=el('nav','','quick-floors');quick.setAttribute('aria-label','Jump to a floor');
   quick.append(el('strong','Jump to a floor'));
-  for(const n of listedFloorNumbers)quick.append(link(floorTitle(n)+' · '+floorNames[n],floorShortcut(n)));
+  for(const n of floorNumbers)quick.append(link(floorTitle(n)+' · '+floorNames[n],floorShortcut(n)));
+  if(eventFloorNumbers.length)quick.append(link('Event Floors',eventFloorsPath));
   main.querySelector('.hero').after(quick);
   const highlights=el('section','','art-block');highlights.setAttribute('aria-labelledby','highlights-title');
   const h=el('h2','Beyond the index','section-title');h.id='highlights-title';highlights.append(h);
