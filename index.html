@@ -683,6 +683,26 @@ footer>span{color:#ecd0ac;font-family:var(--display-face);letter-spacing:-.015em
   .field-home .announcement.has-photo .announcement-links small{font-size:.72rem;line-height:1.32}
 }
 
+
+.bestiary-catalog-grid>.enemy{margin:0}
+.bestiary-subgroup[hidden]{display:none}
+.bestiary-catalog-grid .enemy-catalog-card>summary{padding:.62rem .76rem}
+.bestiary-catalog-grid .enemy-thumbnail-row{grid-template-columns:3.35rem minmax(0,1fr);gap:.65rem}
+.enemy-thumbnail-row .catalog-mini{width:3.35rem;height:3.35rem;overflow:hidden}
+.enemy-thumbnail-row .catalog-mini>img{padding:0;object-fit:contain}
+.bestiary-subgroup .boss-group-heading{margin:.8rem 0 .42rem;color:var(--trim,var(--gold))}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="event"] .catalog-mini{border-color:#b99ce886}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="main"] .catalog-mini{border-color:#e98c7f83}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="mini"] .catalog-mini{border-color:#d5b88683}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="event"] .catalog-title small{color:#e1ccff}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="main"] .catalog-title small{color:#ffc4b7}
+.bestiary-catalog-grid .enemy-catalog-card[data-encounter="mini"] .catalog-title small{color:#f2d7ac}
+@media(max-width:35rem){
+ .bestiary-catalog-grid .enemy-thumbnail-row{grid-template-columns:2.9rem minmax(0,1fr);gap:.52rem}
+ .enemy-thumbnail-row .catalog-mini{width:2.9rem;height:2.9rem}
+ .bestiary-catalog-grid .enemy-catalog-card>summary{padding:.54rem .59rem}
+ .bestiary-catalog-grid .enemy-catalog-card[open] .enemy-portrait{width:min(100%,12rem)}
+}
 </style>
 <!-- WIKI FONT LICENSES
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -1157,19 +1177,28 @@ function showEventMobs(body,filter){
     const a=link(name,'#events'+(id?'/'+id:''));if(id===filter)a.setAttribute('aria-current','page');choices.append(a);
   }
   body.append(el('p','Event-only encounters are listed here. Regular enemies are on their floor pages. Drop rates are per item, assuming a 0–100 chance scale.','rate-note'),choices);
-  for(const season of ['Halloween','Winter'].filter(n=>!filter||n.toLowerCase()===filter)){
-    const group=el('div','','enemy-group');group.append(el('h3',season,'group-heading'),...eventEntries.filter(e=>e.event===season&&e.section==='mobs').map(makeEnemy));body.append(group);
-  }
+  const buckets=['Halloween','Winter'].filter(n=>!filter||n.toLowerCase()===filter)
+    .map(season=>bestiaryBucket(season,[['',eventEntries.filter(e=>e.event===season&&e.section==='mobs')]]));
+  bestiaryTools(body,buckets.filter(b=>b.items.length),'events');
 }
 
 const statNames={'HP':'HP','DMG':'Damage','EXP':'EXP','Col':'Col','Speed':'Speed','Aggro':'Aggro','Leash':'Leash','Range':'Attack range','Attack CD':'Attack cooldown','Respawn':'Respawn','Scale':'Scale'};
 function stat(e,key){return e.stats.find(row=>row[0]===key)?.[1]??'';}
 function setHeading(body,title){const head=el('h2',title,'section-title');head.id='entry-list';body.replaceChildren(head);}
 function drawDropNames(names){const span=el('span');names.split(', ').forEach((name,i)=>{if(i)span.append(document.createTextNode(', '));span.append(extraDropLinks[name]?catalogItemLink(name):document.createTextNode(name));});return span;}
+const enemyThumbs={"f1-frenzy-boar":{"src":"./assets/img/8/89e882f7a6ad7b8fa21a00ea.svg","width":77,"height":112},"f1-citadel-boar":{"src":"./assets/img/e/ef81ed3a1b56d908bc74a041.svg","width":83,"height":112},"f1-little-nepent-wolf":{"src":"./assets/img/a/a7cee36a0fe95c30ee112c9c.svg","width":85,"height":112},"f1-citadel-wolf":{"src":"./assets/img/7/7bb00ddb77bf0ed79755c9d3.svg","width":87,"height":112},"f1-kobold-scout":{"src":"./assets/img/0/04cfe45f0159e475f874753d.svg","width":90,"height":112},"f1-kobold-warrior":{"src":"./assets/img/0/0dffba0522abf3a72079c45b.svg","width":89,"height":112},"f1-shore-crab":{"src":"./assets/img/c/cc062f99f4b2fab02961e6bb.svg","width":112,"height":99},"f1-alpha-wolf":{"src":"./assets/img/e/e0c510bfc0920a59f0d29f40.svg","width":112,"height":102},"f1-crab-of-greed":{"src":"./assets/img/e/e7581ad506cb1585e1c0945b.svg","width":112,"height":95},"f1-ruin-sentinel":{"src":"./assets/img/0/0977702e39551eee39daa454.svg","width":112,"height":103},"f1-royal-sentinel":{"src":"./assets/img/7/706d91674982ebff4f4620c5.svg","width":112,"height":108},"f1-illfang-the-kobold-lord":{"src":"./assets/img/7/763aba9277865d06392b778f.svg","width":90,"height":112},"f2-green-clan-orc":{"src":"./assets/img/8/8dc336e36a46f1f55c9264ef.svg","width":78,"height":112},"f2-green-clan-ogre":{"src":"./assets/img/9/99174831ecf7afb2aaa304b8.svg","width":78,"height":112},"f2-green-clan-warrior":{"src":"./assets/img/1/19f424889c32fef9dd04c6c4.svg","width":67,"height":112},"f2-red-clan-warrior":{"src":"./assets/img/2/23f58c295a2272585ac40551.svg","width":100,"height":112},"f2-swamp-frog":{"src":"./assets/img/7/7ed0d6536309a1b6bb94b37b.svg","width":112,"height":102},"f2-red-clan-orc":{"src":"./assets/img/5/5634062dd934acc01f9c82a5.svg","width":101,"height":112},"f2-red-clan-ogre":{"src":"./assets/img/f/fab0bbcc10059895859ad75c.svg","width":86,"height":112},"f2-jungle-guardian":{"src":"./assets/img/1/111843beb677f5e24638a9f9.svg","width":97,"height":112},"f2-raging-guardian":{"src":"./assets/img/f/f710608d2ab99b2678fb675d.svg","width":82,"height":112},"f2-nar-mathor":{"src":"./assets/img/7/7bb747aa0fb6ced7c378db53.svg","width":108,"height":112},"f3-ice-aether":{"src":"./assets/img/a/aa2cd5f60810e64f0f28b747.svg","width":93,"height":112},"f3-snow-rabbit":{"src":"./assets/img/f/fc79f47e8d5415be119d686f.svg","width":96,"height":112},"f3-snow-man":{"src":"./assets/img/9/98fa49276606617989619b4b.svg","width":78,"height":112},"f3-frostbound-construct":{"src":"./assets/img/7/7010d40288cf99cc5dc05523.svg","width":87,"height":112},"f3-frostbound-bulwark":{"src":"./assets/img/9/9ad349b0f3c1b1df3f1d1692.svg","width":106,"height":112},"f3-frostbound-strider":{"src":"./assets/img/2/28bb6a7dc2e6c30f96832060.svg","width":88,"height":112},"f3-alpha-aether":{"src":"./assets/img/6/6bbdced9ced6e0f67c08c2e1.svg","width":110,"height":112},"f3-ice-guardian":{"src":"./assets/img/f/f5a44114981bcfcf3a2672f4.svg","width":95,"height":112},"f3-blue-slime":{"src":"./assets/img/5/50f220295f8056ef75335d13.svg","width":95,"height":112},"f3-enchanted-guardian":{"src":"./assets/img/4/41e13e8ab30e39d64b897e30.svg","width":90,"height":112},"f3-krag-the-frosted-elementalist":{"src":"./assets/img/e/e257b9909056237da9d1c3cb.svg","width":112,"height":111},"f4-scorpion":{"src":"./assets/img/3/384ccdb40413ec445b02f111.svg","width":102,"height":112},"f4-death-wyrm":{"src":"./assets/img/3/39a9c7263928be5a5bcb4ff2.svg","width":112,"height":73},"f4-turtle":{"src":"./assets/img/e/e18a7cda3a719b491ed0ff27.svg","width":112,"height":99},"f4-spiked-turtle":{"src":"./assets/img/6/6bca1d5ca6e48081e692f93b.svg","width":93,"height":112},"f4-centaur-raider":{"src":"./assets/img/8/80069269a0ba16e90b5b4eb3.svg","width":96,"height":112},"f4-centaur-bandit":{"src":"./assets/img/0/082f901618bde4d2451b3728.svg","width":94,"height":112},"f4-scorched-scorpion":{"src":"./assets/img/7/78749c25b84015b9b3c2bb35.svg","width":112,"height":106},"f4-centaur":{"src":"./assets/img/3/3e8bbe0c31916354b5e8e93b.svg","width":99,"height":112},"f4-royal-centaur":{"src":"./assets/img/d/dfe3d800d15d87167922946b.svg","width":112,"height":110},"f4-eurytion-the-king-centaur":{"src":"./assets/img/6/668460e6c87f54c94861d6c4.svg","width":94,"height":112},"f5-nectarvine":{"src":"./assets/img/b/b7a7295e1c37fd8c4d4bfd20.svg","width":112,"height":105},"f5-petal-knight":{"src":"./assets/img/8/8630fe4715dec20376361727.svg","width":76,"height":112},"f5-petal-scout":{"src":"./assets/img/e/e83daf73a216a12cb92ea895.svg","width":65,"height":112},"f5-wood-beast":{"src":"./assets/img/6/653d35365efb1228b9f2bcdd.svg","width":71,"height":112},"f5-red-slime":{"src":"./assets/img/a/a4de99a4628bb8be1c154ec2.svg","width":88,"height":112},"f5-green-slime":{"src":"./assets/img/3/33b7b89ef19626ff539700d2.svg","width":81,"height":112},"f5-purple-slime":{"src":"./assets/img/b/b059ab4654d96e96d0356903.svg","width":88,"height":112},"f5-yellow-slime":{"src":"./assets/img/e/e930aed4ecd9c59495abb9e9.svg","width":86,"height":112},"f5-stag-beetle":{"src":"./assets/img/e/ebc38a901074a7128ed71145.svg","width":112,"height":103},"f5-horn-beetle":{"src":"./assets/img/a/ade99939745aac5e3f39665a.svg","width":89,"height":112},"f5-ladybug":{"src":"./assets/img/f/fe6e4b8466d8e791addac42e.svg","width":95,"height":112},"f5-ant":{"src":"./assets/img/b/bc2b63265221f7b742e8eb22.svg","width":90,"height":112},"f5-briarrose-crawler":{"src":"./assets/img/8/82930a77883c15d602dbce47.svg","width":89,"height":112},"f5-snapthorn-flytrap":{"src":"./assets/img/1/13697191c1ab77c76ba2a745.svg","width":73,"height":112},"f5-moonlily-spitter":{"src":"./assets/img/b/b63dc8056d402e2775b44aa9.svg","width":74,"height":112},"f5-bellbloom-stalker":{"src":"./assets/img/b/b4ccb8352351009fb1a2bb25.svg","width":71,"height":112},"f5-alpha-beast":{"src":"./assets/img/0/0a4541965b583f13d4282689.svg","width":64,"height":112},"f5-grand-priest":{"src":"./assets/img/6/655cff762b5cd2b6ea87fe09.svg","width":89,"height":112},"f5-garish-senpai":{"src":"./assets/img/c/c5579c2f315cf83e6019bd0d.svg","width":111,"height":112},"f5-king-slime":{"src":"./assets/img/f/fa3b010a7796307a0f2427a9.svg","width":112,"height":92},"f5-green-thorn-mantis":{"src":"./assets/img/2/2c59b79dbd5776c139a3a354.svg","width":86,"height":112},"f5-brown-thorn-mantis":{"src":"./assets/img/0/0fcd7a0af726bd3ab05a8f22.svg","width":82,"height":112},"f5-queen-monarch":{"src":"./assets/img/6/666cb86543f96e3aeaa16c75.svg","width":112,"height":42},"f5-gargalor":{"src":"./assets/img/8/8e9455f599065c6a14de449b.svg","width":111,"height":112},"f5-the-high-gardener-of-nectar-and-stem":{"src":"./assets/img/7/79bee767f1e3d2ca7fa15f0d.svg","width":79,"height":112},"halloween-pumpkin-king":{"src":"./assets/img/5/5c806ad1707cdf1cc712b7c0.svg","width":112,"height":109},"halloween-pumpkin-minion":{"src":"./assets/img/4/414bb586baa0a2201ccb8e87.svg","width":112,"height":80},"winter-krampus":{"src":"./assets/img/9/99e7fc04834646c7033017d2.svg","width":74,"height":112},"winter-cursed-reindeer":{"src":"./assets/img/4/47bd4e8edded258e1ae62397.svg","width":68,"height":112},"winter-frosty-the-immortal":{"src":"./assets/img/7/7bda52445efd61d55f2cfddc.svg","width":97,"height":112},"winter-frost-reindeer":{"src":"./assets/img/3/320cee50f3c9970496680dbe.svg","width":75,"height":112},"winter-st-nick-the-renegade":{"src":"./assets/img/b/beb5e6614b3ea19f458a1863.svg","width":73,"height":112}};
 function makeEnemy(e){
-  const item=el('details','','enemy');item.id='entry-'+e.id;
-  const summary=el('summary'),label=el('span',e.title,'enemy-name'),meta=el('span','Lv. '+e.level+' · '+stat(e,'HP')+' HP','enemy-meta'),content=el('div','','enemy-content');
-  summary.append(label,meta);if(e.section==='bosses')summary.append(el('span',enemyType(e),'event-badge'));item.append(summary,content);
+  const item=el('details','','enemy catalog-card enemy-catalog-card');item.id='entry-'+e.id;
+  item.dataset.encounter=e.event?'event':e.mini?'mini':e.section==='bosses'?'main':'mob';
+  const summary=el('summary'),row=el('span','','catalog-title enemy-thumbnail-row'),text=el('span'),content=el('div','','enemy-content'),frame=el('span','','catalog-mini');
+  frame.setAttribute('aria-hidden','true');
+  const thumb=enemyThumbs[e.portraitId??e.id];
+  if(thumb){
+    const img=el('img');img.loading='lazy';img.decoding='async';img.alt='';img.width=thumb.width;img.height=thumb.height;img.src=thumb.src;frame.append(img);
+  }else frame.append(el('span','◇'));
+  const extra=e.section==='bosses'?' · '+enemyType(e):e.event?' · '+e.event:'';
+  text.append(el('strong',e.title),el('small','Lv. '+e.level+' · '+stat(e,'HP')+' HP'+extra));
+  row.append(frame,text);summary.append(row);item.append(summary,content);
   const jump=link(enemyContext(e),e.floor!=null?floorShortcut(e.floor):(e.section==='bosses'?'#bosses/events':'#events/'+e.event.toLowerCase()));jump.className='floor-link';content.append(jump);
   const stats=el('dl','','stat-grid');
   for(const [key,value] of e.stats){const cell=el('div');cell.append(el('dt',statNames[key]??key),el('dd',value));stats.append(cell);}
@@ -1297,18 +1326,40 @@ function showFloorList(body,cur,eventOnly=false){
   floorCampDrops(body,cur);
   floorBossDrops(body,'floor-event-drops','Event Boss Drops',seasonal);
 }
-function showEventBosses(body){
-  const group=el('div','','enemy-group');
-  group.append(el('h3','Event Bosses','group-heading'));
-  for(const season of ['Halloween','Winter']){
-    const bosses=eventEntries.filter(e=>e.event===season&&e.section==='bosses');
-    if(bosses.length)group.append(el('h4',season,'boss-group-heading'),...bosses.map(makeEnemy));
+function bestiaryBucket(heading,groups){
+  const wrap=el('section','','catalog-bucket enemy-group');
+  const title=el('h3',heading,'group-heading');
+  wrap.append(title);
+  const items=[],subgroups=[];
+  for(const [caption,records] of groups){
+    if(!records.length)continue;
+    const group=el('div','','bestiary-subgroup'),grid=el('div','','catalog-grid bestiary-catalog-grid');
+    if(caption)group.append(el('h4',caption,'boss-group-heading'));
+    const list=records.map(e=>{
+      const node=makeEnemy(e);
+      const index=keyText([e.title,enemyContext(e),enemyType(e),'Level '+e.level,
+        ...e.drops.map(row=>row[1]),...(e.campChestDrops??[]).map(row=>row[1]),...(e.abilities??[]).map(row=>row[0])].join(' '));
+      return {e,node,index};
+    });
+    grid.append(...list.map(x=>x.node));group.append(grid);wrap.append(group);
+    items.push(...list);subgroups.push({wrap:group,items:list});
   }
-  body.append(group);
+  return {wrap,items,subgroups};
+}
+function bestiaryTools(body,buckets,kind){
+  const settings={
+    label:'Filter this catalog',placeholder:'Enemy name, drop, or ability',noun:'enemy',plural:'enemies',
+    empty:'No enemies match these filters. Try a different name or drop.'
+  };
+  if(kind==='bosses')settings.facet={label:'Boss type',all:'All boss types',read:enemyType};
+  catalogTools(body,kind,buckets,buckets.flatMap(b=>b.items.map(({e})=>e)),settings);
+}
+function seasonalBossBucket(){
+  return bestiaryBucket('Event Bosses',['Halloween','Winter'].map(season=>[season,eventEntries.filter(e=>e.event===season&&e.section==='bosses')]));
 }
 function showBestiary(body,section,cur,eventOnly=false){
-  setHeading(body,section==='bosses'?'Boss encounters':'Mob directory');
-  body.append(el('p','Expand an enemy to see its stats and drops. Drop rates are shown per item, assuming a 0–100 chance scale.','rate-note'));
+  setHeading(body,section==='bosses'?'Boss catalog':'Mob catalog');
+  body.append(el('p','Open an entry to see its full portrait, stats, and drops. Drop rates are shown per item.','rate-note'));
   const filter=el('nav','','floor-filter');filter.setAttribute('aria-label','Filter by floor');
   for(const n of [null,...floorNumbers]){
     const a=link(n?floorTitle(n):(section==='bosses'?'All bosses':'All floors'),'#'+section+(n?'/floor-'+n:''));if(n===cur&&!eventOnly)a.setAttribute('aria-current','page');filter.append(a);
@@ -1316,19 +1367,16 @@ function showBestiary(body,section,cur,eventOnly=false){
   if(section==='bosses'){const ev=link('Event Bosses','#bosses/events');if(eventOnly)ev.setAttribute('aria-current','page');filter.append(ev);}
   else filter.append(link('Event Mobs','#events'));
   body.append(filter);
-  if(eventOnly){showEventBosses(body);return;}
-  for(const n of floorNumbers.filter(n=>!cur||n===cur)){
-    const list=entries.filter(e=>e.floor===n&&e.section===section),group=el('div','','enemy-group');
-    group.append(el('h3',floorTitle(n),'group-heading'));
-    if(section==='bosses'){
-      for(const [heading,mini] of [['Main bosses',false],['Mini-bosses',true]]){
-        const bucket=list.filter(e=>Boolean(e.mini)===mini);
-        if(bucket.length)group.append(el('h4',heading,'boss-group-heading'),...bucket.map(makeEnemy));
-      }
-    }else group.append(...list.map(makeEnemy));
-    body.append(group);
+  const buckets=[];
+  if(!eventOnly){
+    for(const n of floorNumbers.filter(n=>!cur||n===cur)){
+      const list=entries.filter(e=>e.floor===n&&e.section===section);
+      const groups=section==='bosses'?[['Main bosses',list.filter(e=>!e.mini)],['Mini-bosses',list.filter(e=>e.mini)]]:[['',list]];
+      buckets.push(bestiaryBucket(floorTitle(n),groups));
+    }
   }
-  if(section==='bosses'&&!cur)showEventBosses(body);
+  if(section==='bosses'&&!cur)buckets.push(seasonalBossBucket());
+  bestiaryTools(body,buckets.filter(b=>b.items.length),section);
 }
 
 const artShowcase = [{"label":"Bestiary","title":"Boss encounters","href":"#bosses","src":"./assets/img/2/22b55f4b423df9c32f42c7b4.svg"},{"label":"Seasonal encounters","title":"Event bosses","href":"#bosses/events","src":"./assets/img/c/c856097a1bc7a4469f7e6c6d.svg"},{"label":"Explore the world","title":"Maps and routes","href":"#reference","src":"./assets/img/7/7a43c9f9bf8477606b9dc6ab.svg"},{"label":"Plan a build","title":"Weapons and rarity","href":"#weapons/rarity-guide","src":"./assets/img/d/dbcc30f1dc4b94a5cff3b96a.svg"}];
@@ -1660,35 +1708,39 @@ function showSearchPage(body){
   }
   body.append(list);
 }
-function catalogTools(body,kind,buckets,records){
+function catalogTools(body,kind,buckets,records,settings={}){
   const form=el('form','','filterbar');form.addEventListener('submit',e=>e.preventDefault());
-  const label=el('label','Filter this catalog'),input=el('input');input.type='search';input.placeholder='Item name, source, or rarity';input.autocomplete='off';label.append(input);form.append(label);
-  let rarity=null;
-  if(kind==='weapons'||kind==='armor'){
-    const rarities=[...new Set(records.map(e=>e.rarity).filter(Boolean))].sort();
+  const label=el('label',settings.label??'Filter this catalog'),input=el('input');input.type='search';input.placeholder=settings.placeholder??'Item name, source, or rarity';input.autocomplete='off';label.append(input);form.append(label);
+  let picker=null;
+  const facet=settings.facet??((kind==='weapons'||kind==='armor')?{label:'Rarity',all:'All rarities',read:e=>e.rarity}:null);
+  if(facet){
+    const rarities=[...new Set(records.map(facet.read).filter(Boolean))].sort();
     if(rarities.length){
-      const label=el('label','Rarity'),sel=el('select');rarity=sel;
-      for(const name of ['All rarities',...rarities]){
-        const option=el('option',name);option.value=name==='All rarities'?'':name;sel.append(option);
+      const label=el('label',facet.label),sel=el('select');picker=sel;
+      for(const [i,name] of [facet.all,...rarities].entries()){
+        const option=el('option',name);option.value=i===0?'':name;sel.append(option);
       }label.append(sel);form.append(label);
     }
   }
   const summary=el('p','','filter-summary');summary.setAttribute('role','status');
-  const empty=el('p','No items match these filters. Try a different name or rarity.','empty');empty.hidden=true;
+  const empty=el('p',settings.empty??'No items match these filters. Try a different name or rarity.','empty');empty.hidden=true;
   const views=buckets.flatMap(x=>x.items);
   const count=()=>{
     const words=keyText(input.value).split(' ').filter(Boolean);
-    const selected=rarity?.value??'';
+    const selected=picker?.value??'';
     let hits=0;
     for(const {e,node,index} of views){
-      const show=(!selected||selected===e.rarity)&&words.every(word=>index.includes(word));
+      const show=(!selected||selected===facet?.read(e))&&words.every(word=>index.includes(word));
       node.hidden=!show;if(show)hits++;
     }
-    for(const b of buckets)b.wrap.hidden=b.items.every(x=>x.node.hidden);
-    summary.textContent=hits+' of '+views.length+(views.length===1?' item':' items');
+    for(const b of buckets){
+      b.wrap.hidden=b.items.every(x=>x.node.hidden);
+      for(const g of b.subgroups??[])g.wrap.hidden=g.items.every(x=>x.node.hidden);
+    }
+    summary.textContent=hits+' of '+views.length+' '+(views.length===1?(settings.noun??'item'):(settings.plural??'items'));
     empty.hidden=hits>0;
   };
-  input.addEventListener('input',count);rarity?.addEventListener('change',count);
+  input.addEventListener('input',count);picker?.addEventListener('change',count);
   body.append(form,summary,empty);
   for(const b of buckets)body.append(b.wrap);
   count();
