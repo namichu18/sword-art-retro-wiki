@@ -491,6 +491,14 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
  body:has(#main.field-home) header .bar>.discord-link>.outbound{display:none}
 }
 
+
+.floor-drop-section{margin-top:1.85rem}
+.floor-drop-section>.group-heading{margin:0 0 .65rem}
+.floor-boss-loot{border:1px solid var(--edge);border-radius:.48rem;margin-bottom:.55rem;padding:.6rem .75rem;background:#141b2a}
+.floor-boss-loot h4{margin:.05rem 0 .45rem;font-size:1rem;line-height:1.35}
+.floor-boss-loot h4 a{display:inline-block;padding:.19rem 0;color:var(--gold)}
+.floor-boss-loot .drop-list li{grid-template-columns:minmax(3.6rem,auto) minmax(0,1fr);gap:.25rem .55rem}
+.floor-boss-loot .drop-list a{text-underline-offset:.18em}
 </style>
 <!-- WIKI FONT LICENSES
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -1000,6 +1008,38 @@ function makeEnemy(e){
 }
 function floorShortcut(n){return '#floors/floor-'+n;}
 function noun(num,singular){return num+' '+singular+(num===1?'':'s');}
+function floorDropSection(id,title){
+  const section=el('section','','floor-drop-section'),heading=el('h3',title,'group-heading');
+  heading.id=id;section.setAttribute('aria-labelledby',id);section.append(heading);return section;
+}
+function floorBossDrops(body,id,title,bosses){
+  if(!bosses.length)return;
+  const section=floorDropSection(id,title);
+  for(const enemy of bosses){
+    const panel=el('div','','floor-boss-loot'),name=el('h4');
+    name.append(link(enemy.title,entryPath(enemy)));panel.append(name);
+    if(enemy.drops.length){
+      const items=el('ul','','drop-list');
+      for(const [chance,names] of enemy.drops){
+        const row=el('li');row.append(el('strong',chance,'drop-rate'),drawLinkedDrops(enemy,chance,names));items.append(row);
+      }
+      panel.append(items);
+    }else panel.append(el('p','Drops haven’t been documented yet.','rate-note'));
+    section.append(panel);
+  }
+  body.append(section);
+}
+function floorCampDrops(body,floor){
+  const items=catalogItems.filter(e=>/camp chest/i.test(e.obtainedAt??'')&&(e.obtainedFloor??(e.group==='Floor '+floor?floor:null))===floor);
+  if(!items.length)return;
+  const section=floorDropSection('floor-camp-drops','Camp Chest Drops'),list=el('ul','','floor-enemies');
+  for(const e of items){
+    const row=el('li'),a=link('',catalogPath(e));
+    a.append(el('strong',e.title),el('span',e.obtainedAt+' · '+(e.obtainedChance??'Rate not documented')));
+    row.append(a);list.append(row);
+  }
+  section.append(list);body.append(section);
+}
 function showFloorList(body,cur,eventOnly=false){
   setHeading(body,cur?'Enemies on '+floorTitle(cur):eventOnly?'Event Floors':'Choose a floor');
   if(!cur){
@@ -1028,21 +1068,22 @@ function showFloorList(body,cur,eventOnly=false){
     return;
   }
   if(cur!==-1)appendFloorMaps(body,cur);
-  const chestItems=catalogItems.filter(e=>e.obtainedFloor===cur&&e.obtainedChance&&/chest/i.test(e.obtainedAt??''));
-  if(chestItems.length){
-    const list=el('ul','','floor-enemies');
-    for(const e of chestItems){const row=el('li'),a=link('',catalogPath(e));a.append(el('strong',e.title),el('span',e.obtainedAt+' · '+e.obtainedChance));row.append(a);list.append(row);}
-    body.append(el('h3','Camp chest drops','group-heading'),list);
-  }
+  const roster=floorRoster(cur);
   const groups=cur===-1?[['Event boss',row=>row.section==='bosses'],['Event mobs',row=>row.section==='mobs']]:[['Mobs',row=>row.section==='mobs'],['Main bosses',row=>row.section==='bosses'&&!row.mini],['Mini-bosses',row=>row.mini]];
   for(const [label,test] of groups){
     const table=el('ul','','floor-enemies');
-    for(const e of floorRoster(cur).filter(test)){
+    for(const e of roster.filter(test)){
       const li=el('li'),a=link('',entryPath(e));
       a.append(el('strong',e.title),el('span','Lv. '+e.level+' · '+stat(e,'HP')+' HP'));li.append(a);table.append(li);
     }
     if(table.childElementCount)body.append(el('h3',label,'group-heading'),table);
   }
+  const bosses=roster.filter(e=>e.section==='bosses'&&!e.event);
+  const seasonal=eventEntries.filter(e=>e.section==='bosses'&&(e.floor??Number(/^f(\d+)-/.exec(e.oldId??'')?.[1]))===cur);
+  floorBossDrops(body,'floor-mini-drops','Mini-Boss Drops',bosses.filter(e=>e.mini));
+  floorBossDrops(body,'floor-main-drops','Main Boss Drops',bosses.filter(e=>!e.mini));
+  floorBossDrops(body,'floor-event-drops','Event Boss Drops',seasonal);
+  floorCampDrops(body,cur);
 }
 function showEventBosses(body){
   const group=el('div','','enemy-group');
