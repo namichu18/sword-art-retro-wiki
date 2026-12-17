@@ -770,7 +770,7 @@ function el(tag,text,cls){const node=document.createElement(tag);if(text)node.te
 function link(label, href){const node=el('a',label);node.href=href;return node;}
 
 // The hosted wiki reads announcement.json. The bundled copy also works offline.
-let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}],"countdown":{"label":"Until January 1 · Midnight ET","endsAt":"2027-01-01T00:00:00-05:00"}};
+let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}],"countdown":{"label":"Until January 15 · Midnight ET","endsAt":"2027-01-15T00:00:00-05:00"}};
 
 let countdownInterval;
 function clearAnnouncementClock(){
