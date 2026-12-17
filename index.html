@@ -404,7 +404,7 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
 .field-home .atlas-copy{display:grid;gap:.23rem;padding:.63rem .65rem .69rem;min-width:0}
 .field-home .atlas-copy small{color:var(--zone);text-transform:uppercase;letter-spacing:.08em;font-size:.77rem;font-weight:750}
 .field-home .atlas-copy strong{color:#fff9ee;font:720 clamp(1rem,1.4vw,1.29rem)/1.13 var(--display);overflow-wrap:anywhere}
-.field-home .announcement{margin:clamp(1.35rem,3vw,2.1rem) 0 0;border-radius:.57rem;border-color:#8595c06b;background:linear-gradient(115deg,#232b46,#171d30 70%);padding:.9rem 1rem;color:#edf1f9}
+.field-home .announcement{margin:0 0 .95rem;border-radius:.57rem;border-color:#8595c06b;background:linear-gradient(115deg,#232b46,#171d30 70%);padding:.9rem 1rem;color:#edf1f9}
 .field-home .announcement :is(p,.announcement-links small){font-size:.85rem;line-height:1.45}
 .field-home .announcement-links a{min-height:2.75rem;display:flex;flex-direction:column;justify-content:center}
 .field-home .countdown-caption{font-size:.78rem}
@@ -697,6 +697,7 @@ END WIKI FONT LICENSES -->
 </div>
 <noscript><p style="margin:1rem">Enable JavaScript to browse the Sword Art Retro wiki.</p></noscript>
 <template id="home-template">
+<aside class="announcement" id="latest-announcement" aria-labelledby="latest-update-title" hidden></aside>
 <section class="hero" aria-labelledby="page-title">
 
 <div class="hero-image"><img width="1920" height="1080" fetchpriority="high" alt="Two crossed swords overlook windmills and hills at sunset" src="./assets/img/b/b363b1651a2f6b82cc88871f.svg"></div><div class="hero-copy"><p class="eyebrow">The official field guide</p><h1 id="page-title" tabindex="-1">Sword Art <span>Retro</span></h1><p>Know what drops, where to find it, and what to bring to the next floor.</p><div class="hero-actions"><button class="action primary" type="button" data-open-search>Search the wiki</button><button class="action secondary" type="button" data-jump-index>Explore floors</button></div><ul class="hero-meta"><li><b data-floor-count></b> main floors</li><li><b data-enemy-count></b> enemy profiles</li></ul></div></section>
@@ -704,7 +705,6 @@ END WIKI FONT LICENSES -->
 <div class="atlas-head"><div><p class="section-kicker">Aincrad atlas</p><h2 class="section-title" id="atlas-title" tabindex="-1">Choose a floor</h2></div><div class="atlas-links"><a class="atlas-link" href="#floors">All floors</a><a class="atlas-link" data-event-floors href="#floors/events">Event floors</a></div></div>
 <ul id="atlas-grid" class="atlas-grid"></ul>
 </section>
-<aside class="announcement" id="latest-announcement" aria-labelledby="latest-update-title" hidden></aside>
 <section class="index" aria-labelledby="explore"><div class="index-head"><div><p class="section-kicker">Field notes</p><h2 class="section-title" id="explore" tabindex="-1">Explore the wiki</h2></div><p>Check enemy drops, compare gear, or plan your next upgrade.</p></div><ul class="bestiary" id="bestiary"></ul><ul class="cards" id="cards"></ul></section>
 <aside class="community" aria-labelledby="community-title"><div><p class="eyebrow">The guild hall</p><h2 id="community-title">Join the Sword Art Retro community</h2><p>Find other players, talk builds, and keep up with game updates.</p></div><a class="discord-link" href="https://discord.gg/MkWypPbbHe" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.73 5.0a18.1 18.1 0 0 0-4.32-1.33c-.19.35-.4.8-.55 1.17a16.4 16.4 0 0 0-5.71 0c-.15-.37-.37-.82-.56-1.17A17.9 17.9 0 0 0 4.26 5C1.52 9.09.77 13.08 1.15 17a17.8 17.8 0 0 0 5.3 2.68c.43-.58.8-1.19 1.14-1.84a11.7 11.7 0 0 1-1.8-.86l.44-.34a12.75 12.75 0 0 0 11.54 0l.44.34c-.57.34-1.18.64-1.81.86.34.65.71 1.26 1.14 1.84A17.8 17.8 0 0 0 22.85 17c.45-4.55-.76-8.5-3.12-12zM8.41 14.48c-1.04 0-1.89-.96-1.89-2.13 0-1.18.83-2.14 1.89-2.14s1.9.97 1.89 2.14c0 1.17-.83 2.13-1.89 2.13zm7.18 0c-1.04 0-1.88-.96-1.88-2.13 0-1.18.82-2.14 1.88-2.14 1.07 0 1.9.97 1.89 2.14 0 1.17-.82 2.13-1.89 2.13z"/></svg><span>Join the Discord</span><span aria-hidden="true" class="outbound">↗</span></a></aside>
 </template>
