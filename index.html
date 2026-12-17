@@ -504,6 +504,146 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
 .floor-camp-loot .drop-list li:first-child{border-top:0}
 .floor-camp-item{display:flex;align-items:baseline;justify-content:space-between;gap:.12rem .85rem;flex-wrap:wrap;min-inline-size:0}
 .floor-chest-source{color:var(--body);font-size:.88rem}
+
+/* Aincrad finish: reuse the atlas composition and its existing artwork. */
+:root{--display-face:"Wiki Literata",Georgia,serif;--reading-face:"Wiki Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--ivory:#fff0da;--moon:#afd4f3}
+body{font-family:var(--reading-face);background:radial-gradient(ellipse 46rem 34rem at 100% 13rem,#30243c55,transparent 90%),radial-gradient(ellipse 41rem 30rem at -10% 24rem,#17304556,transparent 90%),#0e1320}
+body>header{background:#0d1322f7;border-bottom-color:#a7896446}
+body>header .bar{border-bottom:1px solid #a7896422}
+body>header .brand{font-family:var(--display-face);letter-spacing:-.025em}
+body>header .brand small{font-family:var(--reading-face);letter-spacing:.13em;color:#efc68d}
+body>header .brand .sigil{border-color:#d7a36e;background:#251e2d;box-shadow:0 0 0 2px #1b2337,0 0 0 3px #a5836266}
+body>header .search{background:#121c2e;border-color:#9484a061;box-shadow:inset 0 1px #f8d6a40c}
+body>header .search:focus-within{border-color:#dcba83;box-shadow:0 0 0 2px #e3c68d27}
+#sections a{border-radius:.34rem;transition:background-color .17s,color .17s}
+#sections a[aria-current="page"]{color:#ffe0b0;background:linear-gradient(180deg,#392b32,#211d2b);box-shadow:inset 0 -2px #e8b879}
+main a:focus-visible,main button:focus-visible,main summary:focus-visible{outline:2px solid #f7cd90;outline-offset:3px}
+.field-home .hero{border-color:#d9ac76bf;box-shadow:0 1.5rem 5rem #060811bd,0 0 3.2rem #ca935818;background:#0e1422}
+.field-home .hero::before{inset:.44rem;border-color:#f9d29e48;border-radius:.34rem}
+.field-home .hero-image img{filter:saturate(1.16) contrast(1.03) brightness(1.12)}
+.field-home .hero::after{background:linear-gradient(90deg,#0a101dfb 1%,#111522f3 20%,#141a2aba 41%,#16182e23 68%,transparent 91%),linear-gradient(0deg,#100f20cf,transparent 34%),radial-gradient(ellipse at 75% 0%,#eba87c23,transparent 71%)}
+.field-home .hero h1{color:#fff3db;text-shadow:0 .1rem #503445,0 .5rem 1.8rem #0c0a15}
+.field-home .hero h1 span{color:#ffce91;background:linear-gradient(110deg,#ffedbc 6%,#ffcc8a 42%,#efa874 82%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 .24rem .62rem #241326b0)}
+.field-home .hero .eyebrow{color:#f9cb94;font-size:.79rem}
+.field-home .hero .hero-actions .primary{border-color:#ffe5b6;box-shadow:0 .35rem 1.3rem #f2b5743b,inset 0 1px #fff5dc}
+.field-home .hero .hero-actions .secondary{border-color:#d8ba906d;box-shadow:inset 0 1px #f5dab219}
+.field-home .hero-meta{border-top-color:#e3c59b4d}
+.hero-corner{pointer-events:none;position:absolute;inset:0;z-index:3;color:#f2c995;background:linear-gradient(currentColor,currentColor) 1rem 1rem/1.2rem 1px,linear-gradient(currentColor,currentColor) 1rem 1rem/1px 1.2rem,linear-gradient(currentColor,currentColor) calc(100% - 1rem) 1rem/1.2rem 1px,linear-gradient(currentColor,currentColor) calc(100% - 1rem) 1rem/1px 1.2rem,linear-gradient(currentColor,currentColor) 1rem calc(100% - 1rem)/1.2rem 1px,linear-gradient(currentColor,currentColor) 1rem calc(100% - 1rem)/1px 1.2rem,linear-gradient(currentColor,currentColor) calc(100% - 1rem) calc(100% - 1rem)/1.2rem 1px,linear-gradient(currentColor,currentColor) calc(100% - 1rem) calc(100% - 1rem)/1px 1.2rem;background-repeat:no-repeat;opacity:.78}
+.field-home .announcement{border-color:#a8c7f0a1;background:radial-gradient(ellipse at 77% 0%,#53719f40,transparent 75%),linear-gradient(110deg,#192d46,#192037 70%);box-shadow:0 .55rem 1.6rem #02091673,inset 0 1px #b9d6ff26}
+.field-home .announcement-label{color:#c4e6ff}
+.field-home .announcement h2{font-family:var(--display-face);color:#f7f4ff;letter-spacing:-.031em;line-height:1.18}
+.field-home .announcement-links a{border-color:#91b6e275;background:#121f35a0}
+.field-home .announcement-links a:hover{background:#263b59;border-color:#c2daff}
+.field-home .countdown-digits .countdown-chip{box-shadow:inset 0 1px #a5d2ff22}
+.field-home .atlas-link{border-color:#c5a17172;background:#1d2334}
+.field-home .atlas-tile{box-shadow:0 .5rem 1.5rem #05080e86;border-color:color-mix(in srgb,var(--zone) 69%,#273142)}
+.field-home .atlas-tile::before{content:"";position:absolute;inset:0;pointer-events:none;border-top:2px solid color-mix(in srgb,var(--zone) 68%,transparent);z-index:1}
+.field-home .atlas-tile>img{filter:saturate(1.18) contrast(1.06)}
+.field-home .atlas-tile::after{background:linear-gradient(0deg,#090f1bfd 0%,#101a28d7 24%,#12193120 69%),linear-gradient(125deg,color-mix(in srgb,var(--zone) 21%,transparent),transparent 57%)}
+.field-home .atlas-tile:hover,.field-home .atlas-tile:focus-visible{border-color:var(--zone);box-shadow:0 .74rem 1.55rem #07101ad0,0 0 1.05rem color-mix(in srgb,var(--zone) 32%,transparent)}
+.field-home .atlas-copy{gap:.3rem}
+.field-home .atlas-copy small{font-variant-numeric:tabular-nums}
+.field-home .atlas-copy strong{letter-spacing:-.035em;font-size:clamp(1rem,1.45vw,1.29rem)}
+.field-home .bestiary-card{border-color:color-mix(in srgb,var(--edge) 72%,#1a2436);box-shadow:0 .7rem 1.8rem #080b14a0}
+.field-home .bestiary-card::before{content:"";position:absolute;inset:0;pointer-events:none;border-top:2px solid color-mix(in srgb,var(--edge) 68%,transparent)}
+.field-home .bestiary-card>img{filter:saturate(1.10) brightness(1.08)}
+.field-home .bestiary-card::after{background:linear-gradient(90deg,#0e2336f5 0%,#13334aa4 42%,#14335428 81%),linear-gradient(0deg,#09111cdf,transparent 72%)}
+.field-home .bestiary-card[href="#bosses"]::after{background:linear-gradient(90deg,#351923f1 0%,#502732a5 44%,#3616241a 92%),linear-gradient(0deg,#160d18dc,transparent 75%)}
+.field-home #cards .card{border-color:color-mix(in srgb,var(--accent) 39%,#35435a);background:radial-gradient(ellipse at 4% 0%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 63%),#141d2c}
+.field-home #cards .card:hover{border-color:var(--accent);background-color:#1c2537}
+.field-home .art-tile{border-color:#8993af70}
+.field-home .art-tile>div strong{font-family:var(--display-face)}
+.field-home .community{border-color:#bca1f289;background:radial-gradient(ellipse at 85% 0%,#745baf52,transparent 68%),linear-gradient(125deg,#19283e,#291d3e 82%)}
+
+.field-inner{--trim:#edc48b;--glow:#b4886038;--anchor-clear:8.8rem;font-family:var(--reading-face)}
+.field-inner[data-wing="mobs"],.field-inner[data-wing="materials"]{--trim:#a7d4ff;--glow:#58acda3a}
+.field-inner[data-wing="bosses"]{--trim:#ffb6a8;--glow:#cb66513d}
+.field-inner[data-wing="weapons"]{--trim:#f6c294;--glow:#da8b643b}
+.field-inner[data-wing="armor"]{--trim:#addbf6;--glow:#6c9ec742}
+.field-inner[data-wing="cosmetics"],.field-inner[data-wing="events"]{--trim:#dbc3ff;--glow:#a686de44}
+.field-inner[data-wing="food"]{--trim:#f3cd96;--glow:#df9a5e37}
+.field-inner[data-floor="1"]{--trim:#b6e5ca;--glow:#4aa68841}
+.field-inner[data-floor="2"]{--trim:#c7e89c;--glow:#7ab54c45}
+.field-inner[data-floor="3"],.field-inner[data-floor="-1"]{--trim:#b8e0ff;--glow:#68a0e34b}
+.field-inner[data-floor="4"]{--trim:#ffd4a0;--glow:#d6a25c45}
+.field-inner[data-floor="5"]{--trim:#bdebd9;--glow:#62b69e43}
+.field-inner .bread{font-size:.89rem;margin:0 0 1rem;color:#c4cee0}
+.field-inner .bread a{color:var(--trim)}
+.field-inner .subhero{--accent:var(--trim);position:relative;display:grid;align-items:center;grid-template-columns:minmax(0,1fr);min-height:15rem;border:1px solid color-mix(in srgb,var(--trim) 58%,#29364b);border-radius:.68rem;background:radial-gradient(ellipse at 15% 0%,var(--glow),transparent 68%),linear-gradient(115deg,#172034,#161b2c 75%);box-shadow:0 .85rem 2.7rem #090e1ba3;isolation:isolate}
+.field-inner .subhero.has-art{min-height:clamp(16rem,24vw,22rem)}
+.field-inner .subhero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(90deg,#101827 3%,#141d30f4 25%,#151c2e63 56%,#13172825 100%),linear-gradient(0deg,#10131c99,transparent 42%)}
+.field-inner .subhero:not(.has-art)::after{background:linear-gradient(90deg,#121a2b 3%,#151d30a8 52%,#151c2c22)}
+.field-inner .subhero .hero-corner{color:var(--trim);opacity:.52}
+.field-inner .subhero .subcopy{position:relative;z-index:1;padding:clamp(1.6rem,4.7vw,4rem);max-width:min(69%,44rem)}
+.field-inner .subhero .section-art{position:absolute;z-index:-2;inset:0 0 0 auto;width:75%;height:100%;min-height:0;max-height:none;margin:0;border:0;mask-image:linear-gradient(90deg,transparent 1%,#000 36%);object-fit:cover;object-position:66% 53%;filter:saturate(1.12) contrast(1.05)}
+.field-inner[data-floor="1"] .subhero .section-art{object-position:right bottom}
+.field-inner .subhero .eyebrow{color:var(--trim);font-family:var(--reading-face);font-size:.8rem;letter-spacing:.13em;gap:.5rem}
+.field-inner .subhero .eyebrow::before{display:none}
+.field-inner .subhero .eyebrow img{width:1.38rem;height:1.38rem;object-fit:contain}
+.field-inner[data-wing="bosses"] .subhero .eyebrow img{filter:url("#boss-icon-red")}
+.field-inner .subhero h1{font:750 clamp(2.6rem,6.2vw,5.75rem)/1.04 var(--display-face);letter-spacing:-.058em;color:#fff2dd;text-shadow:0 4px 1.6rem #0d1223b3;overflow-wrap:anywhere}
+.field-inner .subcopy>p:not(.eyebrow){font-size:1rem;color:#e5ebf5;line-height:1.6;text-shadow:0 1px 4px #0d1223;max-width:29rem}
+.wing-seal{position:absolute;inset:0 0 0 auto;height:100%;width:min(60%,39rem);z-index:-2;color:var(--trim);opacity:.62;pointer-events:none}
+.field-inner .wing-meta{list-style:none;padding:0;margin:1.2rem 0 0;display:flex;flex-wrap:wrap;gap:.35rem 1rem;color:#eff0f7;font-size:.88rem}
+.field-inner .wing-meta b{color:var(--trim);font-variant-numeric:tabular-nums}
+.field-inner .entry-zone{margin-top:2.4rem}
+.field-inner :is(.section-title,.group-heading){font-family:var(--display-face);letter-spacing:-.023em}
+.field-inner .section-title{color:var(--ivory);font-size:clamp(1.9rem,4vw,2.75rem);line-height:1.14}
+.field-inner .group-heading{color:var(--trim);font-size:clamp(1.28rem,2.75vw,1.65rem);border-left-color:color-mix(in srgb,var(--trim) 72%,transparent)}
+.field-inner .rate-note{color:#cad4e5}
+.field-inner :is(.floor-filter a,.filterbar input,.filterbar select){border-color:#7e8dad67}
+.field-inner .floor-filter a[aria-current="page"]{border-color:var(--trim);color:var(--trim);background:color-mix(in srgb,var(--trim) 12%,#182235)}
+.field-inner :is(.entry-zone .floor-card,.board-index-card,.enemy,.catalog-card,.floor-boss-loot,.filterbar){border-color:color-mix(in srgb,var(--trim) 29%,#242f46);background:linear-gradient(130deg,#1a263a,#141b2b 72%);box-shadow:0 .25rem .9rem #060b1470}
+.field-inner :is(.catalog-card[open],.enemy[open]){border-color:color-mix(in srgb,var(--trim) 62%,#26334c);background:linear-gradient(125deg,#202a40,#161e31 70%)}
+.field-inner :is(.catalog-card,.enemy)>summary{min-height:3.4rem}
+.field-inner :is(.catalog-card,.enemy)>summary::marker{color:var(--trim)}
+.field-inner :is(.catalog-card,.enemy)>summary:hover{background:color-mix(in srgb,var(--trim) 9%,transparent)}
+.field-inner :is(.enemy[open],.catalog-card[open])>summary{box-shadow:inset 2px 0 var(--trim);border-start-start-radius:.48rem;background:color-mix(in srgb,var(--trim) 9%,transparent)}
+.field-inner .catalog-mini{border-color:color-mix(in srgb,var(--rarity-color,var(--trim)) 52%,#2d3b56);background:radial-gradient(circle at 48% 32%,color-mix(in srgb,var(--rarity-color,var(--trim)) 15%,#172034),#0f1727)}
+.field-inner .catalog-card[data-rank="rare"]{--rarity-color:#9ed2ff}
+.field-inner .catalog-card[data-rank="epic"]{--rarity-color:#d5b5ff}
+.field-inner .catalog-card[data-rank="legendary"]{--rarity-color:#f7c77d}
+.field-inner .catalog-card[data-rank="mythical"]{--rarity-color:#ffb7aa}
+.field-inner .catalog-card[data-rank="relic"]{--rarity-color:#b7e7df}
+.field-inner .catalog-title small{color:var(--rarity-color,#c9d5e8)}
+.field-inner .catalog-title strong,.field-inner .enemy-name{font-weight:735}
+.field-inner :is(.catalog-card,.enemy,.floor-drop-section,.entry-zone,.board-floor-maps){scroll-margin-top:var(--anchor-clear)}
+.field-inner .stat-grid>div{border-color:#a0b2d239;background:radial-gradient(ellipse at 0% 0%,var(--glow),transparent 95%),#131e32;border-radius:.4rem}
+.field-inner .stat-grid dd{font-variant-numeric:tabular-nums}
+.field-inner .floor-boss-loot h4 a{color:var(--trim)}
+.field-inner .floor-drop-section{margin-top:2.06rem}
+.field-inner .floor-camp-loot,.field-inner .floor-boss-loot{border-left:2px solid color-mix(in srgb,var(--trim) 52%,#29354e)}
+.field-inner .floor-enemies li:nth-child(even){background:#5068880b}
+.field-inner .floor-enemies a:hover{background:#59759b2d}
+footer{border-color:#b08d603f;background:linear-gradient(180deg,#29334a34,transparent);padding-inline:.75rem}
+footer>span{color:#ecd0ac;font-family:var(--display-face);letter-spacing:-.015em}
+@media(max-width:48rem){
+ .field-home .hero::after{background:linear-gradient(0deg,#0b111ffb 4%,#121729ee 31%,#161b348e 59%,#221c3523),linear-gradient(90deg,#12172671,transparent)}
+ .field-home .hero-image img{filter:saturate(1.14) contrast(1.03) brightness(1.09)}
+ .field-inner{--anchor-clear:15rem}
+ .field-inner .subhero{min-height:13.25rem}
+ .field-inner .subhero.has-art{min-height:clamp(15rem,42vw,21rem);align-items:end}
+ .field-inner .subhero .subcopy{max-width:100%;padding:1.36rem}
+ .field-inner .subhero .section-art{width:100%;mask-image:none;object-position:57% 54%}
+ .field-inner .subhero::after{background:linear-gradient(0deg,#101827fa 0%,#101827e0 29%,#13203479 66%,#1320342b),linear-gradient(90deg,#131c2b69,transparent 81%)}
+ .field-inner .subhero h1{font-size:clamp(2.5rem,8.3vw,4rem);margin:.28rem 0 .49rem}
+ .field-inner .subhero .eyebrow{font-size:.73rem}
+ .field-inner .subcopy>p:not(.eyebrow){font-size:.95rem;line-height:1.52}
+ .field-inner .wing-seal{width:83%;opacity:.44}
+ .field-inner .wing-meta{margin-top:.8rem;font-size:.79rem;gap:.22rem .7rem}
+ .field-inner .entry-zone{margin-top:1.8rem}
+ .hero-corner{opacity:.48}
+}
+@media(max-width:23rem){
+ body>header .bar>.discord-link{min-width:2.65rem;width:2.65rem;padding-inline:0;justify-content:center;gap:0}
+ body>header .bar>.discord-link>span:not(.outbound){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ body>header .bar>.discord-link>.outbound{display:none}
+ .field-inner .subhero .subcopy{padding:1.13rem}
+ .field-inner .entry-zone>.section-title{text-wrap:balance}
+}
+@media(forced-colors:active){.field-home .hero h1 span{-webkit-text-fill-color:CanvasText;background:none;filter:none}}
+@media(prefers-reduced-motion:reduce){#sections a{transition:none}}
+
 </style>
 <!-- WIKI FONT LICENSES
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -712,6 +852,7 @@ END WIKI FONT LICENSES -->
 <template id="home-template">
 <aside class="announcement" id="latest-announcement" aria-labelledby="latest-update-title" hidden></aside>
 <section class="hero" aria-labelledby="page-title">
+<span class="hero-corner" aria-hidden="true"></span>
 
 <div class="hero-image"><img width="1920" height="1080" fetchpriority="high" alt="Two crossed swords overlook windmills and hills at sunset" src="./assets/img/b/b363b1651a2f6b82cc88871f.svg"></div><div class="hero-copy"><p class="eyebrow">The official field guide</p><h1 id="page-title" tabindex="-1">Sword Art <span>Retro</span></h1><p>Know what drops, where to find it, and what to bring to the next floor.</p><div class="hero-actions"><button class="action primary" type="button" data-open-search>Search the wiki</button><button class="action secondary" type="button" data-jump-index>Explore floors</button></div><ul class="hero-meta"><li><b data-floor-count></b> main floors</li><li><b data-enemy-count></b> enemy profiles</li></ul></div></section>
 <section class="atlas" id="floor-atlas" aria-labelledby="atlas-title">
@@ -812,6 +953,7 @@ function showCatalog(body,kind,filter){
 }
 function makeCatalogItem(e){
   const item=el('details','','catalog-card');item.id='entry-'+e.id;
+  if(e.rarity)item.dataset.rank=e.rarity.toLowerCase();
   const summary=el('summary'),row=el('span','','catalog-title'),pic=catalogImage(e,true),text=el('span');
   const frame=el('span','','catalog-mini');frame.setAttribute('aria-hidden','true');
   if(pic)frame.append(pic);else frame.append(el('span',e.section==='food'?'♨':'◇'));
@@ -1239,6 +1381,64 @@ async function loadAnnouncement(){
   }catch{/* The offline copy remains available. */}
 }
 
+function makeWingSeal(kind){
+  const ns='http://www.w3.org/2000/svg';
+  const make=(tag,attrs)=>{const node=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));return node;};
+  const svg=make('svg',{class:'wing-seal',viewBox:'0 0 600 320',preserveAspectRatio:'xMidYMid slice','aria-hidden':'true',focusable:'false',fill:'none',stroke:'currentColor'});
+  const ring=make('g',{opacity:'.48','stroke-width':'1'});
+  for(const r of [62,88,111,136,149])ring.append(make('circle',{cx:393,cy:160,r,'stroke-dasharray':r===136?'2 5':'none'}));
+  ring.append(make('path',{d:'M244 160H542M393 11V309M288 55L498 265M288 265L498 55',opacity:'.55'}));
+  for(let i=0;i<36;i++){const angle=i*10;ring.append(make('path',{d:i%3?'M393 17v5':'M393 13v11',transform:'rotate('+angle+' 393 160)'}));}
+  const shapes={
+    materials:'M393 91 439 129 423 195 393 231 363 195 347 129ZM393 91 393 231M347 129 393 146 439 129M363 195 393 146 423 195',
+    food:'M355 165H431M361 166C363 198 378 204 393 204S423 198 425 166M372 214H414M379 153C361 134 393 131 378 112M395 153C377 134 409 131 394 112M411 153C393 134 425 131 410 112',
+    events:'M393 100V220M341 130 445 190M341 190 445 130M379 108l14 14 14-14M379 212l14-14 14 14M343 147l19-4-4-19M443 173l-19 4 4 19M343 173l19 4-4 19M443 147l-19-4 4-19',
+    reference:'M351 124c17-8 27-4 42 3 15-7 25-11 42-3v72c-17-7-27-3-42 3-15-6-25-10-42-3zM393 127v72M361 140c7-2 13-1 21 3M404 143c8-4 14-5 21-3M361 151c7-2 13-1 21 3M404 154c8-4 14-5 21-3',
+    search:'M420 147a36 36 0 1 1-72 0 36 36 0 1 1 72 0ZM411 174l29 30M374 147h20M384 137v20'
+  };
+  const center=make('path',{d:shapes[kind]??'M393 101l46 59-46 59-46-59zM393 119l31 41-31 41-31-41z','stroke-width':1.65,'stroke-linecap':'round','stroke-linejoin':'round'});
+  svg.append(ring,center);return svg;
+}
+function applyWingMasthead(page,hero,copy,h,floor,eventOnly,filter){
+  const line=copy.querySelector('.eyebrow');
+  const family={floors:'Aincrad atlas',mobs:'Bestiary',bosses:'Bestiary',weapons:'Equipment archive',armor:'Equipment archive',cosmetics:'Collection',materials:'Crafting ledger',food:'Cooking ledger',reference:'Field notes',events:'Seasonal encounters',search:'Wiki directory'};
+  const label=floor&&page.id==='floors'?(floorTitle(floor)+' · Aincrad atlas'):family[page.id]??'Official wiki';
+  line.textContent=label;
+  const src=sectionIconImages[page.id];
+  if(src){const img=el('img');img.src=src;img.alt='';img.width=22;img.height=22;line.prepend(img);}
+  const counts=[];
+  const n=(records,name,single=name)=>records?counts.push([records,records===1?single:name]):null;
+  if(floor&&page.id==='floors'){
+    const encounter=floorRoster(floor);
+    h.textContent=floorNames[floor]??floorTitle(floor);
+    const desc=copy.querySelector('p:not(.eyebrow)');
+    if(floor!==-1)desc.textContent='Maps, dungeon directions, encounters, and drops for this floor.';
+    n(encounter.filter(e=>e.section==='mobs').length,'mobs','mob');
+    n(encounter.filter(e=>e.mini).length,'mini-bosses','mini-boss');
+    n(encounter.filter(e=>e.section==='bosses'&&!e.mini).length,floor===-1?'event bosses':'main bosses',floor===-1?'event boss':'main boss');
+  }else if(page.id==='floors'){
+    if(eventOnly)n(eventFloorNumbers.length,'event floors','event floor');
+    else {n(floorNumbers.length,'main floors','main floor');n(eventFloorNumbers.length,'event floors','event floor');}
+  }else if(page.id==='mobs'){
+    n(entries.filter(e=>e.section==='mobs'&&(!floor||e.floor===floor)).length,'enemy profiles','enemy profile');
+  }else if(page.id==='bosses'){
+    const records=filter==='events'?eventEntries:[...entries,...(!floor?eventEntries:[])];
+    n(records.filter(e=>e.section==='bosses'&&(!floor||e.floor===floor)).length,'boss profiles','boss profile');
+  }else if(page.id==='events'){
+    n(eventEntries.filter(e=>e.section==='mobs'&&(!['winter','halloween'].includes(filter)||e.event.toLowerCase()===filter)).length,'event mobs','event mob');
+  }else if(['weapons','armor','cosmetics','materials','food'].includes(page.id)){
+    const group=filter?.startsWith('group-')?filter.slice(6):'';
+    if(!group)n(catalogItems.filter(x=>x.section===page.id).length,'catalog entries','catalog entry');
+  }
+  if(counts.length){
+    const meta=el('ul','','wing-meta');
+    for(const [count,caption] of counts){const li=el('li');li.append(el('b',String(count)),document.createTextNode(' '+caption));meta.append(li);}
+    copy.append(meta);
+  }
+  if(!hero.classList.contains('has-art'))hero.append(makeWingSeal(page.id));
+  const corners=el('span','','hero-corner');corners.setAttribute('aria-hidden','true');hero.append(corners);
+}
+
 function render(focus=false){
   const [route, entryId]=location.hash.slice(1).split('/');
   if(route==='main')return;
@@ -1256,6 +1456,8 @@ function render(focus=false){
   for(const a of nav.querySelectorAll('a')){if(a.hash==='#'+current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
   document.title=page?page.name+' | Sword Art Retro Wiki':'Sword Art Retro Wiki';
   main.classList.toggle('field-home',!page);
+  main.classList.toggle('field-inner',!!page);
+  main.dataset.wing=current;delete main.dataset.floor;
   if(!page){
     main.replaceChildren(document.querySelector('#home-template').content.cloneNode(true),footer());
     drawAnnouncement();
@@ -1304,6 +1506,8 @@ function render(focus=false){
     const floorCover=page.id==='floors'?floorCovers[floorFilter]:null;
     const art=floorCover??pageBannerArt[page.id]??sectionArt[page.id];
     if(art){const img=el('img','','section-art section-art-'+page.id);img.src=art.src;img.alt=art.alt;if(floorCover){img.classList.add('section-art-floor-cover');img.width=art.width;img.height=art.height;}hero.classList.add('has-art');hero.append(img);}
+    if(page.id==='floors'&&floorFilter)main.dataset.floor=String(floorFilter);
+    applyWingMasthead(page,hero,copy,h,floorFilter,eventFloorsOnly,entryId);
     main.replaceChildren(bread,hero,body,footer());
   }
   const target=entryId?document.getElementById('entry-'+entryId):null;
