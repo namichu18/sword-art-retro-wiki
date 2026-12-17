@@ -1,0 +1,23 @@
+{
+  "enabled": true,
+  "label": "Latest update",
+  "title": "The Christmas event is live!",
+  "message": "Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.",
+  "links": [
+    {
+      "label": "Krampus",
+      "detail": "Floor 1",
+      "href": "#bosses/winter-krampus"
+    },
+    {
+      "label": "St. Nick the Renegade",
+      "detail": "Floor 3",
+      "href": "#bosses/winter-st-nick-the-renegade"
+    },
+    {
+      "label": "Frosty, The Immortal",
+      "detail": "New boss floor · Floor −1",
+      "href": "#bosses/winter-frosty-the-immortal"
+    }
+  ]
+}
