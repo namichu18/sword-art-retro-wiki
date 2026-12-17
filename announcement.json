@@ -19,5 +19,9 @@
       "detail": "New boss floor · Floor −1",
       "href": "#bosses/winter-frosty-the-immortal"
     }
-  ]
+  ],
+  "countdown": {
+    "label": "Until January 1 · Midnight ET",
+    "endsAt": "2027-01-01T00:00:00-05:00"
+  }
 }

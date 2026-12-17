@@ -342,6 +342,14 @@ footer{margin-top:2.45rem;border-top:1px solid var(--hairline);padding-block:1.0
  #sections{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.15rem .12rem}
  #sections a{white-space:normal;display:grid;place-items:center;text-align:center;padding:.24rem .12rem;letter-spacing:-.018em;line-height:1.15;font-size:clamp(.65rem,2.7vw,.84rem);min-height:2.65rem;overflow-wrap:normal}
 }
+
+.announcement-clock{display:flex;align-items:center;gap:.45rem .72rem;flex-wrap:wrap;margin-top:.69rem}
+.countdown-caption{font-size:.69rem;font-weight:720;letter-spacing:.045em;color:#cedaff}
+.countdown-digits{display:inline-flex;gap:.26rem;flex-wrap:wrap}
+.countdown-chip{display:inline-flex;align-items:baseline;gap:.22rem;padding:.12rem .36rem;border:1px solid #a1b9ec4b;border-radius:.28rem;background:#131d33b0}
+.countdown-chip b{color:#ffdeae;font-size:.96rem;line-height:1.22;font-variant-numeric:tabular-nums}
+.countdown-chip small{color:#d1ddf8;font-size:.66rem;line-height:1.2}
+
 </style>
 </head>
 <body>
@@ -726,8 +734,41 @@ function el(tag,text,cls){const node=document.createElement(tag);if(text)node.te
 function link(label, href){const node=el('a',label);node.href=href;return node;}
 
 // The hosted wiki reads announcement.json. The bundled copy also works offline.
-let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}]};
+let announcement={"enabled":true,"label":"Latest update","title":"The Christmas event is live!","message":"Defeat a Christmas boss on Floor 1, Floor 3, or the new boss floor, Floor −1.","links":[{"label":"Krampus","detail":"Floor 1","href":"#bosses/winter-krampus"},{"label":"St. Nick the Renegade","detail":"Floor 3","href":"#bosses/winter-st-nick-the-renegade"},{"label":"Frosty, The Immortal","detail":"New boss floor · Floor −1","href":"#bosses/winter-frosty-the-immortal"}],"countdown":{"label":"Until January 1 · Midnight ET","endsAt":"2027-01-01T00:00:00-05:00"}};
+
+let countdownInterval;
+function clearAnnouncementClock(){
+  if(countdownInterval!==undefined){clearInterval(countdownInterval);countdownInterval=undefined;}
+}
+function countdownParts(now,end){
+  let seconds=Math.max(0,Math.ceil((end-now)/1000));
+  return [Math.floor(seconds/86400),Math.floor(seconds/3600)%24,Math.floor(seconds/60)%60,seconds%60];
+}
+function appendAnnouncementClock(container,settings){
+  if(!settings||typeof settings.endsAt!=='string'||!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/.test(settings.endsAt))return;
+  const end=Date.parse(settings.endsAt);
+  if(!Number.isFinite(end)||end<=Date.now())return;
+  const clock=el('div','','announcement-clock'),label=el('span',settings.label||'Countdown','countdown-caption');
+  const digits=el('div','','countdown-digits');
+  label.id='announcement-clock-caption';
+  digits.setAttribute('role','timer');digits.setAttribute('aria-live','off');digits.setAttribute('aria-labelledby',label.id);
+  const nums=['days','hrs','min','sec'].map(unit=>{
+    const chip=el('span','','countdown-chip'), num=el('b');
+    chip.append(num,el('small',unit));digits.append(chip);return num;
+  });
+  clock.append(label,digits);container.append(clock);
+  function tick(){
+    const now=Date.now();
+    if(!clock.isConnected||now>=end){clock.hidden=true;clearAnnouncementClock();return;}
+    countdownParts(now,end).forEach((value,i)=>{const text=String(value).padStart(2,'0');if(nums[i].textContent!==text)nums[i].textContent=text;});
+  }
+  // The announcement is appended to the page before the next clock tick.
+  countdownInterval=setInterval(tick,250);
+  countdownParts(Date.now(),end).forEach((value,i)=>nums[i].textContent=String(value).padStart(2,'0'));
+}
+
 function drawAnnouncement(){
+  clearAnnouncementClock();
   const spot=main.querySelector('#latest-announcement');
   if(!spot)return;
   spot.replaceChildren();
@@ -738,6 +779,7 @@ function drawAnnouncement(){
   copy.append(label,title);
   if(announcement.message)copy.append(el('p',announcement.message));
   spot.append(copy);
+  appendAnnouncementClock(copy,announcement.countdown);
   if(announcement.links.length){
     const choices=el('div','','announcement-links');
     for(const item of announcement.links){
@@ -761,7 +803,7 @@ async function loadAnnouncement(){
       if(!l||typeof l.href!=='string'||!/^#[a-z][a-z\d-]*(?:\/[a-z\d-]+)?$/i.test(l.href)||!trim(l.label,70))return [];
       return [{href:l.href,label:trim(l.label,70),detail:trim(l.detail,65)}];
     });
-    announcement={enabled:true,label:trim(a.label,35)||'Latest update',title:trim(a.title,110),message:trim(a.message,260),links};
+    announcement={enabled:true,label:trim(a.label,35)||'Latest update',title:trim(a.title,110),message:trim(a.message,260),links,countdown:a.countdown?{endsAt:trim(a.countdown.endsAt,35),label:trim(a.countdown.label,80)}:null};
     drawAnnouncement();
   }catch{/* The offline copy remains available. */}
 }
@@ -769,6 +811,7 @@ async function loadAnnouncement(){
 function render(focus=false){
   const [route, entryId]=location.hash.slice(1).split('/');
   if(route==='main')return;
+  clearAnnouncementClock();
   const movedArmor=entryId&&entryId.startsWith(route+'-')&&catalogItems.find(e=>e.legacyId===entryId);
   if(movedArmor){history.replaceState(null,'',catalogPath(movedArmor));return render(focus);}
   const movedMini=route==='mobs'&&entryId&&entries.find(e=>e.id===entryId&&e.mini);
