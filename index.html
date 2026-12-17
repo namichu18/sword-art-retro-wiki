@@ -1012,19 +1012,44 @@ function floorDropSection(id,title){
   const section=el('section','','floor-drop-section'),heading=el('h3',title,'group-heading');
   heading.id=id;section.setAttribute('aria-labelledby',id);section.append(heading);return section;
 }
+let floorLootByBoss;
+function floorBossLoot(enemy){
+  if(!floorLootByBoss){
+    floorLootByBoss=new Map();
+    for(const item of catalogItems){
+      if(item.section!=='weapons'&&item.section!=='armor'&&!/\bfragments?\b/i.test(item.title))continue;
+      for(const [,section,id,,chance,name] of item.drops??[]){
+        if(section!=='bosses'||!id||!chance)continue;
+        if(!floorLootByBoss.has(id))floorLootByBoss.set(id,new Map());
+        const byRate=floorLootByBoss.get(id);
+        if(!byRate.has(chance))byRate.set(chance,new Map());
+        byRate.get(chance).set(item.id,[item,name??item.title]);
+      }
+    }
+  }
+  const grouped=floorLootByBoss.get(enemy.id)??new Map();
+  const order=[...new Set([...enemy.drops.map(([chance])=>chance),...grouped.keys()])];
+  return new Map(order.filter(chance=>grouped.has(chance)).map(chance=>[chance,grouped.get(chance)]));
+}
 function floorBossDrops(body,id,title,bosses){
   if(!bosses.length)return;
   const section=floorDropSection(id,title);
   for(const enemy of bosses){
     const panel=el('div','','floor-boss-loot'),name=el('h4');
     name.append(link(enemy.title,entryPath(enemy)));panel.append(name);
-    if(enemy.drops.length){
+    const byRate=floorBossLoot(enemy);
+    if(byRate.size){
       const items=el('ul','','drop-list');
-      for(const [chance,names] of enemy.drops){
-        const row=el('li');row.append(el('strong',chance,'drop-rate'),drawLinkedDrops(enemy,chance,names));items.append(row);
+      for(const [chance,gear] of byRate){
+        const row=el('li'),names=el('span');
+        for(const [item,name] of gear.values()){
+          if(names.childNodes.length)names.append(document.createTextNode(', '));
+          names.append(link(name,catalogPath(item)));
+        }
+        row.append(el('strong',chance,'drop-rate'),names);items.append(row);
       }
       panel.append(items);
-    }else panel.append(el('p','Drops haven’t been documented yet.','rate-note'));
+    }else panel.append(el('p','No weapon, armor, or fragment drops documented.','rate-note'));
     section.append(panel);
   }
   body.append(section);
